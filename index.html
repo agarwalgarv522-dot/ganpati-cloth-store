@@ -281,6 +281,8 @@ pre.rules{font-size:16px;font-family:monospace;white-space:pre-wrap;overflow-wra
 @media(max-width:405px){.modes .icon{display:none}.mode{font-size:16px}.tile .product .art{height:59px}.product .price{font-size:21px}.tile .addbill{padding-inline:4px}.tile .addbill svg{width:18px}.tile .line{letter-spacing:-.3px}}
 @media(min-width:850px){.tools{grid-template-columns:1.13fr 1fr;gap:17px}.billstrip{justify-content:flex-end}.billstrip button{flex:initial}.tile .product{min-height:168px}.tile .addbill{font-size:17px}}
 
+.counter-bill{display:none}
+@media(min-width:850px) and (orientation:landscape){.counter{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:18px;margin-top:14px;align-items:start}.counter-bill{display:grid;position:sticky;top:14px;max-height:68vh;overflow:auto}.billstrip{display:none}}
 </style>
 </head>
 <body>
@@ -458,6 +460,7 @@ function modal(title,html,submit,action){
  $('dialog').scrollTop=0;$('dialog').focus({preventScroll:true});
 }
 function closeModal(){
+ if(stopScan)stopScan();
  if(stopSpeech)stopSpeech();
  $('overlay').hidden=true;document.body.classList.remove('open');$('app').removeAttribute('inert');formAction=null;
  $('fields').innerHTML='';$('submitArea').innerHTML='';
@@ -535,7 +538,8 @@ const idOK=s=>safeID(s),validQty=(n,m)=>whole(n,QMAX)&&(m||n%100===0);
 const positive=(n,max=PMAX)=>whole(n,max)&&n>0;
 const validPhoto=p=>p===''||(validStr(p,24999)&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(p));
 const lineQty=l=>l.sets?qty(l.q/l.pack)+' set'+(l.q===l.pack*100?'':'s')+' ('+qty(l.q)+' pcs)':qty(l.q)+' '+unit(l);
-const lineName=l=>l.name+(l.lot?' · '+l.lot:'');
+const variant=i=>[i.colour,i.size].filter(Boolean).join(' / ');
+const lineName=l=>[l.name,l.lot,variant(l)].filter(Boolean).join(' · ');
 const customerKey=e=>JSON.stringify([norm(e.customer),e.phone]);
 const activeBill=e=>e.kind==='bill';
 let profile=null, records=[], db={items:[],entries:[],issues:[],stock:[]}, tab=0,mode='Cash',filter=0,query='',period=0,retail=false,cart=[],lastSale='',tally=null,today=day(),undoStack=[],undoTimer,toastTimer,formAction,stopSpeech,writing=false,revision=0;
@@ -602,11 +606,16 @@ function replay(list){
   const conflict=msg=>issues.push({...r,msg});
   if(r.kind==='stock'){
    const old=items.get(r.item),p=r.patch;
-   requireOK(p&&typeof p==='object'&&Object.keys(p).every(k=>['name','lot','price','retail','cost','pack','metre','location','limit','pin','sample','photo'].includes(k))&&validStr(r.action,50,true));
+   requireOK(p&&typeof p==='object'&&Object.keys(p).every(k=>['name','lot','price','retail','cost','pack','metre','location','limit','pin','sample','photo','colour','size','barcode'].includes(k))&&validStr(r.action,50,true));
    const i={...old,...p,id:r.item,shop:(old?.shop||0)+r.shop,godown:(old?.godown||0)+r.godown};
    checkItem(i);
+   if(r.supplier!==undefined){
+    requireOK(validStr(r.supplier,80,true)&&/^\d{4}-\d\d-\d\d$/.test(r.purchaseDate)&&whole(r.purchaseCost,PMAX)&&r.shop>=0&&r.godown>=0&&r.shop+r.godown>0);
+   }
+   if(r.reason!==undefined)requireOK(validStr(r.reason,120,true));
+   requireOK([i.colour,i.size,i.barcode].every(v=>v===undefined||validStr(v,64)));
    requireOK(validQty(Math.abs(r.shop),i.metre)&&validQty(Math.abs(r.godown),i.metre)&&Number.isSafeInteger(i.shop)&&Number.isSafeInteger(i.godown)&&(!old||i.metre===old.metre));
-   items.set(i.id,i);stock.push({...r,name:i.name,lot:i.lot,metre:i.metre});
+   items.set(i.id,i);stock.push({...r,name:i.name,lot:i.lot,colour:i.colour,size:i.size,metre:i.metre});
    continue;
   }
   if(r.kind==='bill'){
@@ -995,7 +1004,7 @@ const priceText=i=>money(rate(i))+' / '+(i.metre?'m':'pc');
 const stockLine=i=>`<span class="line ${i.shop<=0?'zero':i.shop<=i.limit?'low':''}">Shop: ${qty(i.shop)} ${unit(i)}</span>`;
 const step=(id,q,label)=>`<div class="step">${btn('minus','−',id,'','aria-label="Decrease quantity"')}<input id="qty-${id}" inputmode="decimal" maxlength="12" aria-label="${esc(label)} quantity" value="${q}" data-qty="${id}">${btn('plus','+',id,'','aria-label="Increase quantity"')}</div>`;
 const payments=()=>MODES.map((m,j)=>btn('mode',icon(['cash','upi','book'][j])+m,m,'mode','aria-pressed="'+(m===mode)+'"')).join('');
-const lotText=i=>'<span class="lot">'+esc(i.lot)+(i.lot&&i.pack>1?' · ':'')+(i.pack>1?i.pack+'/set':'')+'</span>';
+const lotText=i=>'<span class="lot">'+esc([i.lot,variant(i)].filter(Boolean).join(' · '))+(i.lot&&i.pack>1?' · ':'')+(i.pack>1?i.pack+'/set':'')+'</span>';
 function quick(){
  const sales=db.entries.filter(e=>e.day===today&&e.kind!=='payment'),total=money(sum(sales,e=>e.kind==='return'?-e.amount:e.amount)),count=sales.filter(activeBill).length;
 
@@ -1004,7 +1013,8 @@ function quick(){
  <div class="row">${search('Item or lot no.')}${btn('speak',icon('mic')+'Speak Sale','','speak sun')}</div></div>
  ${retail?'<div class="notice" style="margin-top:10px">Retail for this bill only. Missing rates use wholesale.</div>':''}
  ${cart.length?`<div class="billstrip" style="margin-top:12px">${btn('cart',icon('cart')+'View Bill · '+cart.length+' · '+money(sum(cart)),'','primary full')}</div>`:''}
- <div id="results"></div>`;
+ <div class="grid">${btn('scan','Scan Barcode','','soft')}${btn('held','Held Bills ('+heldBills().length+')','','soft')}</div>
+ <div class="counter"><div id="results"></div><aside class="counter-bill panel stack"><h2>Current Bill</h2>${cart.length?cart.map(lineHTML).join('')+'<b>'+money(sum(cart))+'</b>'+btn('cart','Review & Pay','','primary')+btn('hold','Hold Bill','','soft'):'<p>Add an item to the bill.</p>'}</aside></div>`;
  quickList();
 }
 function quickList(){
@@ -1026,7 +1036,7 @@ function makeLine(i,n,sets,price,discount){
  const q=n*(sets?i.pack:1),amount=amountFor(price,q)-discount;
  requireOK(q>0&&validQty(q,i.metre)&&q<=i.shop,'Only '+qty(i.shop)+' '+unit(i)+' in Shop Stock.');
  requireOK(amount>0,'The discount must be less than the line total.');
- const l={item:i.id,name:i.name,lot:i.lot,pack:i.pack,metre:i.metre,sets,q,price,cost:i.cost,discount,amount};
+ const l={item:i.id,name:i.name,lot:i.lot,colour:i.colour||'',size:i.size||'',pack:i.pack,metre:i.metre,sets,q,price,cost:i.cost,discount,amount};
  checkLine(l,i);return l;
 }
 function verifyCart(lines){
@@ -1120,6 +1130,7 @@ function checkout(){
  if(!cart.length)return closeModal();
  modal((retail?'Retail':'Wholesale')+' Bill',cart.map((l,j)=>`<div class="lineitem">${lineHTML(l)}<div class="grid">${btn('lineEdit','Edit rate / qty',j,'soft')}${btn('lineDelete','Remove',j,'danger')}</div></div>`).join('')+
  '<div class="spread"><b>Bill Total</b><strong class="big green">'+money(sum(cart))+'</strong></div>'+paymentHTML()+btn('close','Add more items','','full'),'Save Bill · '+money(sum(cart)),()=>saveBill(cart,$('method').value,true));
+ $('fields').insertAdjacentHTML('beforeend',btn('hold','Hold Bill','','soft full'));
  bindPayment(()=>sum(cart),true);
 }
 function saveBill(lines,m,withForm=false){
@@ -1165,7 +1176,7 @@ function stockList(){
  <div class="counts grid"><div>Shop ${unit(i)}<strong class="${i.shop<=i.limit?'warn':''}">${qty(i.shop)}</strong></div><div>Godown ${unit(i)}<strong>${qty(i.godown)}</strong></div></div>
  <div class="tag">${icon('location')}${esc(i.location)||'Location not set'}</div>
  <div class="spread"><span class="muted">Alert at ${qty(i.limit)} ${unit(i)}</span>${low(i)?'<b class="warn row">'+icon('alert')+'Low stock</b>':i.shop<=0?'<b class="red">Shop empty</b>':''}</div>
- <div class="actions">${btn('move','Move to Shop',i.id,'primary',i.godown>0?'':'disabled')}${btn('pin',i.pin?'Unpin':'Pin',i.id,i.pin?'soft':'')}${btn('edit','Edit / Add Stock',i.id)}</div></article>`).join('')+'</div>':empty(q?'Nothing found':filter===1?'Stock looks good':filter===2?'No pinned items':'No items yet',q?'Try a different design or rack.':'',!db.items.length?btn('new','Add New Item','','primary full'):'')); 
+ <div class="actions">${btn('move','Move to Shop',i.id,'primary',i.godown>0?'':'disabled')}${btn('pin',i.pin?'Unpin':'Pin',i.id,i.pin?'soft':'')}${btn('edit','Edit / Add Stock',i.id)}</div><div class="grid">${btn('purchase','Supplier Purchase',i.id,'soft')}${btn('countStock','Count Stock',i.id,'soft')}</div></article>`).join('')+'</div>':empty(q?'Nothing found':filter===1?'Stock looks good':filter===2?'No pinned items':'No items yet',q?'Try a different design or rack.':'',!db.items.length?btn('new','Add New Item','','primary full'):'')); 
 }
 function stockChange(i,shop,godown,patch,action){
  const r=eventOf('stock',{item:i.id,shop,godown,patch,action});
@@ -1188,6 +1199,9 @@ function edit(existing){
  <input hidden type="file" id="take" accept="image/*" capture="environment"><input hidden type="file" id="pick" accept="image/*">
  ${field('name','Item name',i.name,'text','maxlength="80" placeholder="Cotton Kurti Set"')}
  ${field('lot','Design / Lot No.',i.lot,'text','maxlength="60" placeholder="KT-104"')}
+ <div class="grid">${field('colour','Colour',i.colour||'','text','maxlength="64"')}${field('size','Size',i.size||'','text','maxlength="64"')}</div>
+ ${field('barcode','Barcode (optional)',i.barcode||'','text','maxlength="64"')}
+ <p class="muted">Add each colour and size combination as its own item using the same design number.</p>
  <div class="grid"><label>Stock unit<select id="measure" ${existing?'disabled':''}><option value="pcs">Pieces</option><option value="m">Metres</option></select></label>
  ${numberField('pack','Pieces per Set',i.pack)}</div>
  <p class="muted" id="rateHint"></p>
@@ -1204,14 +1218,16 @@ function edit(existing){
   requireOK(!busy,'Wait for the photo to finish resizing.');
   requireOK(existing||photo,'Take a photo or choose one from your gallery.');
   const name=$('name').value.trim(),lot=$('lot').value.trim(),metre=$('measure').value==='m';
+  const colour=$('colour').value.trim(),size=$('size').value.trim(),barcode=$('barcode').value.trim();
   requireOK(name,'Enter an item name.');
-  requireOK(!db.items.some(x=>x.id!==i.id&&norm(x.name)===norm(name)&&norm(x.lot)===norm(lot)),'That design exists. Edit its stock or change the lot number.');
+  requireOK(!barcode||!db.items.some(x=>x.id!==i.id&&norm(x.barcode||'')===norm(barcode)),'This barcode is already assigned to another item.');
+  requireOK(!db.items.some(x=>x.id!==i.id&&norm(x.name)===norm(name)&&norm(x.lot)===norm(lot)&&norm(x.colour||'')===norm(colour)&&norm(x.size||'')===norm(size)),'That design exists. Edit its stock or change the lot number.');
   const pack=metre?1:readNum('pack','pieces per set',false,false);
   requireOK(pack<=9999,'Maximum 9,999 pieces per set.');
   const shop=readQty('shop',metre,true)+(existing?readQty('extraShop',metre,true):0);
   const godown=readQty('godown',metre,true)+(existing?readQty('extraGodown',metre,true):0);
   requireOK(shop<=QMAX&&godown<=QMAX,'Quantity too large.');
-  const data={name,lot,metre,pack,photo,price:readNum('price','wholesale rate',true,false),retail:$('retailPrice').value.trim()?readNum('retailPrice','retail rate',true,false):0,cost:readNum('cost','cost price',true),location:$('location').value.trim(),limit:readQty('limit',metre,true),pin:$('pin').checked,sample:i.sample&&!$('keep').checked};
+  const data={name,lot,colour,size,barcode,metre,pack,photo,price:readNum('price','wholesale rate',true,false),retail:$('retailPrice').value.trim()?readNum('retailPrice','retail rate',true,false):0,cost:readNum('cost','cost price',true),location:$('location').value.trim(),limit:readQty('limit',metre,true),pin:$('pin').checked,sample:i.sample&&!$('keep').checked};
   const patch=Object.fromEntries(Object.entries(data).filter(([k,v])=>!existing||i[k]!==v));
   if(existing){
    const now=item(i.id);
@@ -1339,7 +1355,7 @@ function conflictHTML(x){
 }
 function stockHTML(x){
  const delta=n=>(n>0?'+':'')+qty(n);
- return '<div class="entry"><b>'+esc(lineName(x))+' · '+esc(x.action)+'</b>'+timeBy(x)+'<div>Shop '+delta(x.shop)+' · Godown '+delta(x.godown)+' '+unit(x)+'</div></div>';
+ return '<div class="entry"><b>'+esc(lineName(x))+' · '+esc(x.action)+'</b>'+timeBy(x)+'<div>Shop '+delta(x.shop)+' · Godown '+delta(x.godown)+' '+unit(x)+'</div>'+(x.supplier?'<div>'+esc(x.supplier)+' · '+esc(x.purchaseDate)+' · '+money(amountFor(x.purchaseCost,x.shop+x.godown))+'</div>':'')+(x.reason?'<div>'+esc(x.reason)+'</div>':'')+'</div>';
 }
 function report(){
  const list=db.entries.filter(inPeriod).sort((a,b)=>b.at-a.at||ordered(b,a)),hist=list.filter(x=>x.kind!=='payment');
@@ -1347,6 +1363,7 @@ function report(){
  const card=(title,n,cls='')=>'<div class="panel '+cls+'"><div>'+title+'</div><div class="big">'+money(n)+'</div></div>';
  $('main').innerHTML=`<div class="report">
  <div class="spread heading"><h1>Daily Report</h1><b class="muted">${esc(profile.name)}</b></div>
+ <div class="grid">${btn('findBills','Find Old Bills','','soft')}${btn('customers','Customer History','','soft')}</div>
  <div class="chipGroup">${periods.map((s,j)=>btn('period',s,j,'','aria-pressed="'+(period===j)+'"')).join('')}</div>
  <details ${period===4?'open':''}><summary>${period===4?esc(otherDate):'Find an older bill'}</summary>${field('other','Sale date',otherDate||today,'date','max="'+today+'"')}</details>
  ${db.issues.length?section('Check with the other phone')+db.issues.map(conflictHTML).join(''):''}
@@ -1441,7 +1458,7 @@ const nums={};
 Object.assign(nums,{'पाँच':5,'छह':6,'छः':6,'छहों':6,'पचास':50,'सौ':100,thirty:30,forty:40,fifty:50,hundred:100});
 const clean=s=>norm(s.replace(/[०-९]/g,x=>String(x.charCodeAt(0)-2406)).replace(/[!?।,;:]/g,' ').replace(/\.$/,''));
 const translate=s=>clean(s).split(' ').map(w=>typeof aliases[w]==='string'?aliases[w]:w).join(' ');
-function matches(i,q){return norm(lineName(i)).includes(q)||translate(lineName(i)).includes(translate(q))}
+function matches(i,q){return norm(i.barcode||'')===q|| norm(lineName(i)).includes(q)||translate(lineName(i)).includes(translate(q))}
 function distance(a,b){
  let row=Array.from({length:b.length+1},(_,k)=>k);
  for(let j=0;j<a.length;j++){
@@ -1541,6 +1558,16 @@ document.addEventListener('click',ev=>{
     const n=$('qty-'+id)?readQty('qty-'+id,i.metre):100;
     startSale(i,n,act==='addBill',act==='sellQty');break;
    }
+   case 'held':showHeld();break;
+   case 'hold':holdCurrent();break;
+   case 'resumeHeld':resumeHeld(id);break;
+   case 'findBills':browseBills();break;
+   case 'customers':browseCustomers();break;
+   case 'customerHistory':customerHistory(id);break;
+   case 'purchase':stockJournal(i,true);break;
+   case 'countStock':stockJournal(i,false);break;
+   case 'scan':scanItem();break;
+   case 'liveScan':liveScan();break;
    case 'cart':checkout();break;
    case 'lineEdit':{const l=cart[id];lineDialog(item(l.item),l.sets?l.q/l.pack:l.q,{add:true,edit:Number(id)});break}
    case 'lineDelete':cart.splice(Number(id),1);if(!cart.length)retail=false;quick();checkout();break;
@@ -1592,6 +1619,112 @@ document.addEventListener('click',ev=>{
   }
  }catch(err){fail(err.message||'Could not finish. Please try again.')}
 });
+let stopScan;
+function heldBills(next){
+ const key='cloth-held:'+JSON.stringify([profile.owner||'',profile.code]);
+ if(next){localStorage.setItem(key,JSON.stringify(next));return next}
+ return JSON.parse(localStorage.getItem(key)||'[]');
+}
+function holdCurrent(){
+ if(!cart.length)return;
+ const held=heldBills();
+ const draft=Object.fromEntries(['method','cash','upi','customer','phone'].filter(id=>$(id)).map(id=>[id,$(id).value]));
+ requireOK(held.length<50,'Resume a held bill before saving another one.');
+ heldBills([...held,{id:uid(),at:Date.now(),cart,retail,mode,draft}]);
+ cart=[];retail=false;closeModal();quick();
+}
+function showHeld(){
+ modal('Held Bills',heldBills().map(b=>'<article class="panel stack"><b>'+stamp(b.at)+' · '+clock(b.at)+' · '+money(sum(b.cart))+'</b><small>'+esc(b.cart.map(l=>l.name).join(', '))+'</small>'+btn('resumeHeld','Resume bill',b.id,'primary')+'</article>').join('')||'<p>No held bills on this device.</p>');
+}
+function resumeHeld(id){
+ requireOK(!cart.length,'Hold or finish the current bill first.');
+ const held=heldBills(),bill=held.find(b=>b.id===id);
+ if(!bill)return;
+ requireOK(bill.cart.every(l=>item(l.item)),'An item on this bill is no longer in stock records.');
+ heldBills(held.filter(b=>b.id!==id));
+ cart=bill.cart;retail=bill.retail;mode=bill.mode;closeModal();quick();checkout();
+ for(const [key,value] of Object.entries(bill.draft||{}))if($(key))$(key).value=value;
+ $('method')?.onchange?.();
+}
+function browseBills(){
+ modal('Find Old Bills',field('billQuery','Bill number, customer or phone')+field('billDay','Sale date','','date')+'<div class="stack" id="billMatches"></div>');
+ const update=()=>{
+  const q=norm($('billQuery').value),date=$('billDay').value;
+  const bills=db.entries.filter(b=>activeBill(b)&&(!date||b.day===date)&&[b.id,b.customer||'',b.phone||''].some(s=>norm(s).includes(q.replace(/^#/,'')))).sort((a,b)=>b.at-a.at);
+  $('billMatches').innerHTML=bills.slice(0,50).map(b=>entryHTML(b)).join('')+(bills.length>50?'<p>Showing the newest 50. Refine your search for older bills.</p>':'')||'<p>No matching bills.</p>';
+ };
+ $('billQuery').oninput=$('billDay').oninput=update;update();
+}
+function browseCustomers(){
+ const parties=people();
+ modal('Customer History',field('partyQuery','Customer or phone')+'<div class="stack" id="partyMatches"></div>');
+ const update=()=>{
+  const q=norm($('partyQuery').value);
+  $('partyMatches').innerHTML=parties.filter(p=>[p.customer,p.phone].some(v=>norm(v||'').includes(q))).map(p=>btn('customerHistory',esc(p.customer)+(p.phone?' · '+esc(p.phone):''),p.id,'soft')).join('')||'<p>No matching customers.</p>';
+ };
+ $('partyQuery').oninput=update;update();
+}
+function customerHistory(id){
+ const party=entry(id);if(!party)return;
+ const bills=db.entries.filter(b=>activeBill(b)&&sameCustomer(b,party)),ids=new Set(bills.map(b=>b.id));
+ const history=db.entries.filter(e=>ids.has(e.id)||(e.kind==='return'&&ids.has(e.sale))||(e.kind==='payment'&&sameCustomer(e,party))).sort((a,b)=>b.at-a.at);
+ modal(party.customer,'<p>Pending Udhar <b>'+money(sum(bills,b=>b.left))+'</b></p>'+history.map(e=>entryHTML(e)).join(''));
+}
+function stockJournal(i,purchase){
+ modal(purchase?'Record Supplier Purchase':'Count & Correct Stock',
+ '<h3>'+esc(lineName(i))+'</h3><p>Recorded stock · Shop '+qty(i.shop)+' · Godown '+qty(i.godown)+' '+unit(i)+'</p>'+
+ (purchase?field('journalSupplier','Supplier','','text','maxlength="80"')+field('journalDate','Purchase date',today,'date','max="'+today+'"')+numberField('journalCost','Cost per '+unit(i)+' (₹)',decimal(i.cost),true):field('journalReason','Reason for correction','','text','maxlength="120"'))+
+ '<div class="grid">'+numberField('journalShop',purchase?'Received at shop':'Counted at shop',purchase?0:qty(Math.max(0,i.shop)),i.metre)+numberField('journalGodown',purchase?'Received at godown':'Counted at godown',purchase?0:qty(Math.max(0,i.godown)),i.metre)+'</div>',
+ purchase?'Save Purchase':'Save Correction',()=>{
+  const current=item(i.id);requireOK(current,'Item no longer exists.');
+  const sh=readQty('journalShop',i.metre,true),goQty=readQty('journalGodown',i.metre,true);
+  const data={item:i.id,patch:{},action:purchase?'Supplier purchase':'Stock correction'};
+  if(purchase){
+   data.supplier=$('journalSupplier').value.trim();data.purchaseDate=$('journalDate').value;data.purchaseCost=readNum('journalCost','purchase cost',true);
+   requireOK(data.supplier&&data.purchaseDate&&data.purchaseDate<=today&&sh+goQty>0,'Enter supplier, purchase date and received quantity.');
+   requireOK(Number.isSafeInteger(amountFor(data.purchaseCost,sh+goQty)),'Purchase total is too large.');
+   data.shop=sh;data.godown=goQty;
+  }else{
+   data.reason=$('journalReason').value.trim();requireOK(data.reason,'Enter the reason for the correction.');
+   requireOK(current.shop===i.shop&&current.godown===i.godown,'Stock has changed. Reopen the count and review it.');
+   data.shop=sh-i.shop;data.godown=goQty-i.godown;
+   requireOK(data.shop||data.godown,'Counts already match.');
+  }
+  const r=eventOf('stock',data);commit(r,()=>complete(r,data.action+' saved.'));
+ });
+}
+function scanItem(){
+ modal('Find by Barcode',field('scanCode','Barcode','','text','autocomplete="off"')+btn('liveScan','Start camera','','soft')+'<video id="scanVideo" autoplay muted playsinline hidden style="width:100%;max-height:220px"></video><p id="scanStatus"></p>','Find item',()=>applyCode($('scanCode').value));
+}
+function applyCode(raw){
+ const code=raw.trim();if(!code)return fail('Enter or scan a barcode.');
+ const found=db.items.filter(i=>norm(i.barcode||'')===norm(code));
+ if(!found.length)return fail('No item has that barcode. Add it in Stock & Godown → Edit / Add Stock.');
+ closeModal();query=code;quick();
+}
+async function liveScan(){
+ const status=$('scanStatus'),video=$('scanVideo');
+ if(!window.BarcodeDetector||!navigator.mediaDevices?.getUserMedia){status.textContent='Live scanning is unavailable on this device. Enter the code above or use a Bluetooth scanner.';return}
+ let stream,timer,active=true;
+ if(stopScan)stopScan();
+ const stop=()=>{active=false;clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());if(stopScan===stop)stopScan=null};
+ stopScan=stop;
+ try{
+  const detector=new BarcodeDetector();
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+  if(!active){stream.getTracks().forEach(t=>t.stop());return}
+  video.srcObject=stream;video.hidden=false;await video.play();status.textContent='Point the camera at the barcode.';
+  const tick=async()=>{
+   if(!active)return;
+   try{
+    const hits=await detector.detect(video);if(!active)return;
+    if(hits.length){$('scanCode').value=hits[0].rawValue;stop();video.hidden=true;applyCode(hits[0].rawValue);return}
+   }catch{if(active)status.textContent='Could not read the image. Try entering the code.';stop();return}
+   timer=setTimeout(tick,250);
+  };tick();
+ }catch{stop();if(status.isConnected)status.textContent='Camera unavailable. Check permission or enter the code above.'}
+}
+
 boot();
 
 
