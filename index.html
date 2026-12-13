@@ -263,6 +263,7 @@ body.open{overflow:hidden}
 .chipGroup button{flex:auto;padding:7px 9px;min-width:65px}
 .chipGroup button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
 #preview img{width:160px;height:146px;object-fit:contain;background:var(--bg);margin:auto;border-radius:14px}
+.photo-open{cursor:zoom-in}.photo-view{display:grid;place-items:center;min-height:50vh;background:#eff4f0;border-radius:16px;padding:12px}.photo-view img{max-width:100%;max-height:68vh;object-fit:contain;border-radius:12px}
 #preview:empty,.blank:empty{display:none}
 .history .entry{align-items:start;display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
 .history .entry button{padding:9px}
@@ -468,6 +469,8 @@ function closeModal(){
 $('modalHead').querySelector('button').innerHTML=icon('close');
 $('form').onsubmit=e=>{e.preventDefault();$('formError').textContent='';try{if(formAction)formAction()}catch(err){fail(err.message)}};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').hidden){e.preventDefault();closeModal()}});
+// Tap an item photo to inspect the full image without triggering its card action.
+document.addEventListener('click',ev=>{const image=ev.target.closest('img.art');if(!image)return;ev.preventDefault();ev.stopImmediatePropagation();modal('Item Photo','<div class="photo-view"><img src="'+esc(image.currentSrc||image.src)+'" alt="Enlarged item photo"></div>')},true);
 function readNum(id,label,currency=false,allowZero=true){
  const v=$(id).value.trim();
  requireOK((currency?/^\d+(?:\.\d{1,2})?$/:/^\d+$/).test(v),'Enter '+label+(currency?' in rupees, up to 2 decimal places.':' as a whole number.'));
