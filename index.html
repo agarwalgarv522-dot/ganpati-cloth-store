@@ -1,0 +1,1601 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f8f7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://www.gstatic.com; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://www.gstatic.com https://*.googleapis.com wss://*.googleapis.com https://*.firebaseapp.com; form-action 'none'; base-uri 'none'">
+<title>My Shop • Cloth &amp; Wholesale</title>
+<style>
+:root{--bg:#f6f8f7;--ink:#142d29;--muted:#50645f;--green:#006853;--deep:#004f42;--mint:#def5eb;--line:#dae3df;--gold:#ffc54d;--amber:#8a4900;--red:#b22d29;--space:clamp(14px,4vw,26px);--bottom:calc(92px + env(safe-area-inset-bottom,0px));font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.38}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body,h1,h2,h3,p,form{margin:0}
+body{padding-top:env(safe-area-inset-top);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+.wrap{width:min(100%,1060px);margin:auto;padding:0 var(--space)}
+header,.row,.spread,.btn,.tab,.brand,.date,.line,.badge,.pair,.amount,.sectionTitle,.tag{display:flex;align-items:center;gap:9px}
+.spread,header{justify-content:space-between}
+header{height:72px}
+.brand{font-size:24px;font-weight:820;letter-spacing:-.9px}
+.mark{border-radius:12px;background:var(--green);width:41px;height:41px;display:grid;place-items:center;color:white}
+.date{font-weight:600;color:#38524c;gap:7px}
+svg{display:block;flex:none}
+.icon{width:22px;height:22px;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke:currentColor;fill:none}
+main{padding-bottom:calc(var(--bottom) + 38px)}
+body.hasUndo main{padding-bottom:calc(var(--bottom) + 106px)}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}
+button,.btn,input,select,textarea{min-height:52px;border-radius:13px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;line-height:1.24;text-align:center;text-decoration:none;cursor:pointer;background:white;border:1px solid var(--line);padding:10px 14px;touch-action:manipulation;transition:background .12s,box-shadow .12s,transform .1s}
+button:active,.btn:active{transform:scale(.98);box-shadow:inset 0 0 0 2px #00332930}
+button:disabled{opacity:.56;cursor:default}
+:focus-visible{outline:3px solid #ca7900;outline-offset:2px}
+input,select,textarea{display:block;width:100%;border:1.5px solid #c9d6d1;background:white;padding:11px 13px;font-size:17px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--green);outline-offset:0}
+input::placeholder,textarea::placeholder{color:#61736f;opacity:1}
+input[type=file]{padding:10px;font-size:16px}
+input::file-selector-button{font:inherit;border:0;padding:5px;border-radius:6px;background:var(--mint);color:var(--deep)}
+label{display:grid;gap:6px;min-width:0;font-weight:650}
+label input,label select,label textarea{font-weight:460}
+.check{display:flex;align-items:center;gap:12px;min-height:50px}
+input[type=checkbox]{width:25px;height:25px;min-height:0;accent-color:var(--green)}
+h1,h2,h3{line-height:1.23;font-weight:750;letter-spacing:-.55px}
+h1{font-size:26px} h2{font-size:21px} h3{font-size:19px}
+small,.muted,.hint{font-size:16px;color:var(--muted)}
+.big{font-size:24px;font-weight:760;letter-spacing:-.5px}
+.grow{flex:1;min-width:0}
+.full{width:100%}
+.primary,.mode[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.soft{background:var(--mint);color:var(--deep);border-color:transparent}
+.sun{background:var(--gold);border-color:transparent;color:#242815}
+.danger{color:var(--red);background:#fff5f3;border-color:#f2d6d1}
+.green{color:var(--green)}
+.warn{color:var(--amber)}
+.red{color:var(--red)}
+.stack{display:grid;gap:13px;grid-template-columns:minmax(0,1fr)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel,.product,.result{border-radius:18px;background:#fff;box-shadow:0 2px 5px #163c2d08,0 1px 2px #163c2d08;border:1px solid #dfe6e2;padding:16px;min-width:0}
+.banner{display:flex;position:relative;isolation:isolate;overflow:hidden;align-items:center;min-height:130px;background:linear-gradient(105deg,#00493e,#006653);color:white;border-radius:21px;padding:17px 20px;margin:0 0 18px}
+.banner b{font-size:17px;font-weight:550;color:#e1fff4}
+.banner strong{display:block;font-size:clamp(32px,9.5vw,41px);line-height:1.22;letter-spacing:-1px;margin:2px 0 5px}
+.banner .sub{color:#c1f6df;font-weight:500;display:flex;gap:7px;align-items:center}
+.banner .sub .icon{width:19px;height:19px}
+.scene{position:absolute;height:100%;width:auto;right:0;bottom:0;z-index:-1}
+.salesnum{max-width:60%}
+.long .scene{opacity:.25}
+.long .salesnum{max-width:100%}
+.long strong{font-size:29px}
+.tools{display:grid;gap:14px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.mode{font-size:18px;padding:8px 4px;min-height:54px;box-shadow:0 2px 3px #0a322808;gap:7px}
+.mode[aria-pressed=true]{box-shadow:0 3px 6px #02634b22}
+.search{position:relative;flex:1;min-width:0}
+.search .icon{position:absolute;left:13px;top:calc(50% - 11px);color:var(--muted);pointer-events:none}
+.search input{padding-left:43px;padding-right:8px;border-color:#d4dfda;height:54px}
+.speak{height:54px;gap:6px;padding:8px 12px;white-space:nowrap}
+.sectionTitle{justify-content:space-between;margin:23px 0 13px;gap:6px}
+.sectionTitle h2{display:flex;gap:8px;align-items:center}
+.sectionTitle .icon{color:var(--green)}
+.hint{font-weight:500}
+.product{position:relative;display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-start;padding:12px 14px 14px;text-align:left;gap:0;line-height:1.3;overflow:hidden}
+.product:active{background:#ecfaf3}
+.art{height:74px;width:96px;object-fit:contain;display:block;max-width:100%}
+.product .art{margin:0 0 8px -3px;max-width:72%}
+img.art{border-radius:10px}
+.add{width:38px;height:38px;border-radius:50%;background:#e0f5ee;display:grid;place-items:center;color:var(--green);position:absolute;top:13px;right:13px}
+.add .icon{stroke-width:2.6;width:23px;height:23px}
+.desc{width:100%;display:flex;flex-direction:column;flex:1;gap:3px}
+.product .name{font-size:18px;letter-spacing:-.35px;font-weight:710}
+.price{display:block;color:var(--green);font-size:23px;letter-spacing:-.65px;font-weight:780;margin-top:auto}
+.line{gap:7px;color:var(--muted);font-weight:550}
+.line:before{content:"";width:9px;height:9px;border-radius:50%;background:#159564;flex:none}
+.line.low{color:var(--amber)}
+.line.low:before{background:#ee950f}
+.line.zero{color:var(--red)}
+.line.zero:before{background:var(--red)}
+.tabbar{position:fixed;bottom:0;left:0;right:0;background:white;box-shadow:0 -3px 18px #13352a0b;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:3}
+nav{display:grid;grid-template-columns:1fr 1.33fr 1fr;max-width:1040px;margin:auto}
+.tab{border:0;border-radius:0;position:relative;flex-direction:column;justify-content:flex-start;padding:10px 0 8px;min-height:79px;gap:4px;line-height:1.12;color:#536660;font-weight:580}
+.tab .icon{width:25px;height:25px}
+.tab span{display:grid;place-items:center;width:60px;height:33px;border-radius:23px}
+.tab[aria-current]{color:var(--green);font-weight:760}
+.tab[aria-current] span{background:#d6f4e8}
+.tab[aria-current]:before{content:"";height:3px;background:var(--green);position:absolute;top:0;width:49px;border-radius:0 0 6px 6px}
+.heading{margin:5px 0 17px}
+.filters{display:flex;gap:7px;margin:12px 0 15px}
+.filters button{flex:auto;border-radius:30px;padding:8px 5px;gap:5px}
+.filters .icon{width:19px;height:19px}
+.filters [aria-pressed=true]{background:var(--deep);color:white;border-color:transparent}
+.list{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.compact .art{width:64px;height:57px}
+.compact{gap:13px}
+.counts{background:#f3f7f5;padding:11px 13px;border-radius:12px;gap:0}
+.counts div+div{border-left:1px solid var(--line);padding-left:13px}
+.counts strong{display:block;font-size:22px}
+.tag,.notice{background:#fff3d8;color:#764300;border-radius:10px;padding:10px 12px}
+.tag{font-weight:710}
+.actions{display:grid;gap:8px;grid-template-columns:1fr .72fr 1fr}
+.actions button{padding:8px 5px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:7px}
+.step input{text-align:center;font-weight:670;padding:6px}
+.step button{color:var(--green);padding:0;background:#f2f9f6;font-size:23px}
+.saleControls{display:grid;grid-template-columns:minmax(151px,1.2fr) 1fr;gap:10px}
+.saleControls .primary{padding:8px}
+.empty{text-align:center;padding:26px 14px;color:var(--muted)}
+.empty h3{color:var(--ink);margin-bottom:7px}
+.empty button{margin-top:15px}
+.badge{font-weight:650;display:inline-flex;padding:5px 10px;background:var(--mint);color:var(--deep);border-radius:10px}
+.report .panel,.result{padding:15px}
+.report .big{margin-top:3px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.total{grid-column:1/-1;background:var(--deep);color:#fff}
+.total .big{font-size:32px}
+.money{font-size:21px;font-weight:730;letter-spacing:-.35px}
+.divider{height:1px;background:var(--line)}
+.history{display:grid;gap:13px}
+.entry{border-top:1px solid var(--line);padding-top:13px;display:flex;align-items:center;gap:9px}
+.entry:first-child{border:0;padding-top:0}
+.square{padding:0;width:52px;height:52px;flex:none}
+.plain{border-color:transparent;background:transparent}
+details>summary{font-weight:680;cursor:pointer;min-height:50px;line-height:1.4;padding:13px 0}
+#overlay{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;background:#071c1890;z-index:8}
+#dialog{max-height:93%;background:#fff;border-radius:24px 24px 0 0;width:min(100%,525px);padding:0 19px calc(20px + env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 42px #112d2640}
+#modalHead{position:sticky;top:0;background:white;padding:12px 0 8px;z-index:2}
+#modalHead h2{font-size:23px}
+#modalHead button{background:#f3f7f5}
+#dialog .primary.full{min-height:56px;font-size:18px}
+body.open{overflow:hidden}
+#formError,#warning{padding:12px;background:#ffebe6;color:#92251c;font-weight:580;border-radius:12px}
+#warning{margin-bottom:12px}
+#formError:empty,#warning:empty{display:none}
+#flash{position:fixed;bottom:var(--bottom);left:50%;transform:translateX(-50%);width:min(94%,530px);z-index:6;display:grid;gap:7px;pointer-events:none}
+#flash>div{border-radius:15px;box-shadow:0 4px 15px #00170c25;background:#122f2b;color:white;font-weight:600;pointer-events:auto;overflow:hidden;position:relative}
+#toast{padding:15px}
+#undo{padding:7px 8px 7px 15px}
+#undo button{color:var(--gold);background:none;border:0}
+#undo:after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:100%;transform-origin:left;animation:timer var(--life) linear forwards}
+@keyframes timer{to{transform:scaleX(0)}}
+.open #flash{display:none}
+#preview img{margin:auto}
+@media(max-width:390px){
+ .scene{right:-16px}.banner{padding:14px 15px;min-height:120px}
+ .grid{gap:10px}.product{padding:10px 11px 12px}.product .art{height:66px}.add{right:10px;top:10px;width:34px;height:34px}
+ .sectionTitle h2{gap:5px;font-size:20px}.mode{font-size:17px}
+ .speak{padding:8px 10px}.search input{font-size:16px;padding-left:36px}.search .icon{left:10px}
+ .filters{gap:5px}.filters button{gap:3px}
+ .panel,.report .panel,.result{padding:12px}.tab{letter-spacing:-.45px}
+}
+@media(max-width:359px){
+ .scene{right:-32px}.speak{padding:7px}.speak .icon,.filters .icon,.sectionTitle h2>.icon{display:none}
+ .date{gap:4px}.mode{gap:4px;font-size:16px}.mode .icon{width:19px}
+ .sectionTitle{flex-wrap:wrap}.product .name{font-size:17px}.line{gap:4px}
+ .saleControls{grid-template-columns:1fr}.brand{font-size:21px}.heading h1{font-size:22px}
+}
+@media(min-width:600px){
+ #overlay{align-items:center}#dialog{border-radius:23px}
+ .scene{right:4%}.banner{min-height:152px;padding:22px 28px}.banner strong{font-size:42px}
+ .tab{flex-direction:row;justify-content:center;min-height:75px;font-size:18px;gap:3px}
+ header{height:84px}.summary{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .total{grid-column:1/-1}.filters{max-width:490px}
+ .product{padding:18px}.product .art{width:120px;height:86px}
+ .result{grid-template-columns:1fr minmax(270px,42%);align-items:center}
+}
+@media(min-width:760px){
+ .tools{grid-template-columns:1fr 1.12fr;gap:22px}
+ .product{flex-direction:row;align-items:center;gap:13px;padding:20px 17px;min-height:148px}
+ .product .art{width:30%;max-width:136px;height:108px;margin:0}
+ .product .name{font-size:20px}.product .price{font-size:26px}.desc{gap:5px;padding-right:38px;min-width:0}
+ .add{right:17px;top:calc(50% - 22px);width:44px;height:44px}
+ .grid,.list{gap:16px}.multi{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sectionTitle{margin-top:28px;margin-bottom:16px}.sectionTitle h2{font-size:23px}
+ .banner{min-height:165px;margin-bottom:22px}.banner strong{font-size:46px}.scene{right:7%}
+ .panel{padding:19px}.actions button{padding:10px 6px}.summary{grid-template-columns:1.2fr repeat(4,1fr)}.total{grid-column:auto}.total .big{font-size:24px}
+ .report .panel{padding:18px}
+}
+
+/* Keep four tap targets above the bottom bar on common phone screens. */
+@media(max-width:599px) and (max-height:860px){
+ header{height:65px}
+ .banner{min-height:119px;margin-bottom:14px;padding-block:12px}
+ .tools{gap:12px}
+ .sectionTitle{margin:18px 0 12px}
+ .product{padding-block:10px 12px}
+ .product .art{height:67px;margin-bottom:5px}
+}
+@media(max-width:599px) and (max-height:810px){
+ header{height:61px}.mark{width:38px;height:38px}
+ .banner{min-height:110px;padding-block:9px;margin-bottom:12px}
+ .banner strong{font-size:32px}.mode,.speak,.search input{min-height:52px;height:52px}
+ .product .art{height:59px}.product{padding-block:8px 10px}
+ .sectionTitle{margin:16px 0 10px}
+}
+@media(max-width:599px) and (max-height:755px){
+ .banner{min-height:92px}.banner .sub{display:none}
+ .product .art{height:52px;margin-bottom:3px}.desc{gap:2px}
+ .sectionTitle{margin:14px 0 9px}
+}
+@media(max-width:370px){
+ nav{grid-template-columns:26% 43% 31%}
+ .tab{letter-spacing:-.65px}
+ .brand{font-size:21px}.date .icon{width:19px}
+ .heading h1{font-size:22px}.heading button{padding-inline:10px}
+}
+@media(max-width:335px){
+ .date .icon{display:none}
+ .tab{line-height:1.12}
+ .tabbar .tab{min-height:88px}
+ .banner .sub{font-size:16px}.banner .sub .icon{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+}
+.status{gap:8px;padding:6px 0 6px 8px;font-weight:650;color:var(--muted)}
+.status i{width:11px;height:11px;border-radius:50%;background:#788583;box-shadow:0 0 0 4px #859d941f}
+.status.online i{background:#119661;box-shadow:0 0 0 4px #d3f2e4}
+.status.busy i{background:#ed9c11;box-shadow:0 0 0 4px #ffeabc}
+#warning{white-space:pre-line}
+#setup{max-width:510px;margin:12px auto 0}
+#setup .banner{min-height:138px}
+#setup .salesnum{max-width:54%}
+#setup h1{font-size:26px;letter-spacing:-.6px;margin-bottom:6px}
+#setup .panel{padding:21px}
+#setup .primary{min-height:56px;font-size:18px}
+#setupMsg:empty{display:none}
+#setupMsg{white-space:pre-line}
+.setup .tabbar{display:none}
+.tools{grid-template-columns:1fr;gap:11px}
+.modes{grid-template-columns:repeat(3,minmax(0,1fr)) 1.1fr;gap:6px}
+.mode{font-size:16px;gap:4px}
+.mode .icon{width:19px;height:19px}
+.retail{border-radius:28px;line-height:1.12;background:#fff8e6;color:#794300;border-color:#e6be61}
+.retail[aria-pressed=true]{background:var(--gold);color:#412600;border-color:#985300;box-shadow:0 0 0 1px #985300}
+.billstrip{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.billstrip button{flex:auto}
+.tile{display:flex;flex-direction:column;background:white;border-radius:18px;box-shadow:0 2px 5px #163c2d09;border:1px solid var(--line);overflow:hidden}
+.tile .product{flex:1;width:100%;border:0;box-shadow:none;border-radius:0;min-height:initial}
+.tile .addbill{justify-content:center;gap:5px;color:var(--green);border:0;border-top:1px solid #dbece4;background:#f0faf5;border-radius:0}
+.tile .addbill svg{height:20px;width:20px}
+.tile .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
+.tile .name{overflow-wrap:anywhere}
+.tile .line{flex-wrap:wrap;gap:5px}
+.lot{font-weight:540;font-size:16px;color:var(--muted)}
+.tagline{color:var(--green);font-weight:700}
+.chipGroup{display:flex;gap:7px;flex-wrap:wrap}
+.chipGroup button{flex:auto;padding:7px 9px;min-width:65px}
+.chipGroup button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#preview img{width:160px;height:146px;object-fit:contain;background:var(--bg);margin:auto;border-radius:14px}
+#preview:empty,.blank:empty{display:none}
+.history .entry{align-items:start;display:grid;gap:9px;grid-template-columns:minmax(0,1fr)}
+.history .entry button{padding:9px}
+.receipt{border-left:4px solid var(--green);background:var(--mint);padding:12px;border-radius:10px;gap:9px}
+.receipt button{width:100%}
+.lineitem{display:grid;gap:6px;padding:11px 0;border-bottom:1px solid var(--line)}
+.lineitem:first-child{padding-top:0}
+.lineitem:last-child{border:0;padding-bottom:0}
+.summary .big{font-size:21px}
+.billrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.billrow button{flex:auto}
+pre.rules{font-size:16px;font-family:monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);padding:12px}
+#submitArea{position:sticky;bottom:0;background:white;z-index:1;padding:6px 0}
+#dialog{scroll-padding-block:75px}
+#undo span{max-height:4.3em;overflow:hidden}
+@media(max-width:405px){.modes .icon{display:none}.mode{font-size:16px}.tile .product .art{height:59px}.product .price{font-size:21px}.tile .addbill{padding-inline:4px}.tile .addbill svg{width:18px}.tile .line{letter-spacing:-.3px}}
+@media(min-width:850px){.tools{grid-template-columns:1.13fr 1fr;gap:17px}.billstrip{justify-content:flex-end}.billstrip button{flex:initial}.tile .product{min-height:168px}.tile .addbill{font-size:17px}}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<header><div class="brand"><span class="mark"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 13v13h22V13M12 26v-8h8v8" stroke="white" stroke-width="2.2" stroke-linejoin="round"/><path d="M6 5h20l4 7a3.5 3.5 0 0 1-7 0 3.5 3.5 0 0 1-7 0 3.5 3.5 0 0 1-7 0 3.5 3.5 0 0 1-7 0Z" fill="#ffd05c"/><path d="M11 5h5v7a3.5 3.5 0 0 1-7 0ZM21 5h5l4 7a3.5 3.5 0 0 1-7 0Z" fill="white"/></svg></span>My Shop</div><button class="plain status" data-act="account" id="status"><i></i>Offline</button></header>
+<div id="warning" role="alert"></div>
+<main id="main"></main>
+<div id="flash"><div id="toast" role="status" hidden></div><div id="undo" class="spread" role="status" hidden></div></div>
+<div class="tabbar"><nav aria-label="Shop sections" id="nav"></nav></div>
+</div>
+<div id="overlay" hidden><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="title" tabindex="-1"><div id="modalHead" class="spread"><h2 id="title"></h2><button class="square plain" data-act="close" aria-label="Close"></button></div><form id="form" class="stack" novalidate><div id="fields" class="stack"></div><div id="formError" role="alert"></div><div id="submitArea"></div></form></section></div>
+<noscript>Enable JavaScript and device storage to use My Shop.</noscript>
+<script>
+'use strict';
+// ============ FIREBASE_CONFIG • Replace just this object with your web app config ============
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAo8JOStxhnfMa6d5RvxeHvI5xArTFXR4k",
+  authDomain: "ganpati-cloth.firebaseapp.com",
+  projectId: "ganpati-cloth",
+  storageBucket: "ganpati-cloth.firebasestorage.app",
+  messagingSenderId: "833691378766",
+  appId: "1:833691378766:web:20fb0abd4723b106d24f1f",
+  measurementId: "G-EENFCTCD9M"
+};
+// ======================== End of Firebase settings ========================
+const RULES = `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /shops/{owner} {
+      function member() {
+        return request.auth != null && request.auth.uid == owner;
+      }
+      allow get, create, update: if member();
+      match /books/{book}/records/{record} {
+        allow read, create: if member();
+        allow update: if member() && request.resource.data == resource.data;
+      }
+    }
+  }
+}`;
+
+// WebView host: keep a stable local origin and enable JavaScript and DOM storage.
+// Handle photo/JSON file selection, blob downloads and user-initiated wa.me links in the APK.
+// A keyboard/text fallback is available when the WebView lacks on-device speech support.
+const $=id=>document.getElementById(id);
+const icons={
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/>',
+ cart:'<path d="M2 3h3l3 13h11l3-9H6"/><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/>',
+ box:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
+ chart:'<path d="M3 3v17q0 1 1 1h17M8 16v-5m5 5V4m5 12V8" stroke-width="2.4"/>',
+ cash:'<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M5 12h.1M19 12h.1"/>',
+ upi:'<path d="M9 2 15 12 3 22Z" fill="#f29026" stroke="none"/><path d="M16 2 22 12 10 22Z" fill="currentColor" stroke="none"/>',
+ book:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-13h4m-4 4h3"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>',
+ mic:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1m-7 8v4m-3 0h6"/>',
+ pin:'<path d="m14 2 8 8-3 1-4 5v4L4 9h4l5-4zM9 15l-7 7"/>',
+ plus:'<path d="M5 12h14M12 5v14"/>',
+ close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ star:'<path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffcb4e" stroke="#946123" stroke-width="1.5"/>',
+ alert:'<path d="M10 4q2-3 4 0l8 15q.5 2-2 2H4q-2.5 0-2-2z" fill="#ffd065" stroke="#895000" stroke-width="1.4"/><path d="M12 9v5m0 3v.1" stroke="#683400"/>',
+ location:'<path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/>',
+ undo:'<path d="M3 5v7h7m-7 0 5-5a8 8 0 1 1 1 12"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4m-6 6 6 4"/>',
+ download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>',
+ upload:'<path d="M12 15V3M7 8l5-5 5 5M4 16v5h16v-5"/>',
+ check:'<path d="M4 12l5 5L20 6"/>'
+};
+const icon=k=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+icons[k]+'</svg>';
+// The artwork and the interface icons are embedded so they are available on first launch.
+const shopArt=`<svg class="scene" viewBox="0 0 267 144" aria-hidden="true">
+<circle cx="177" cy="94" r="89" fill="#087761"/><circle cx="177" cy="94" r="73" fill="#13836b"/>
+<path fill="#288f77" d="M50 78V57h17V44h18v19h13v68H45V78Zm171 49V48h13V33h14v31h19v63Z"/>
+<path stroke="#70be9d" stroke-width="2" fill="none" d="M71 28q5-1 8 4 2-6 8-6m-31 9q4-1 6 3 2-4 6-4m157-15q6-1 8 3 2-5 7-5"/>
+<ellipse fill="#004c41" cx="163" cy="131" rx="106" ry="7"/>
+<path fill="#ffdc91" d="M99 46h114v81H99z"/>
+<path fill="#db9441" d="M206 53h7v75h-7z"/>
+<rect x="94" y="125" rx="2" width="126" height="6" fill="#ffedc0"/>
+<rect x="108" y="67" width="53" height="48" rx="2" fill="#06483e"/>
+<path fill="#76d1b4" d="M112 70h20v40h-20zm24 0h21v40h-21z"/>
+<path fill="#ccf6d9" opacity=".68" d="m112 88 16-18h-8l-8 9zm24 9 21-24v9l-21 24zm-18 0 14-16v-5l-14 16z"/>
+<rect x="105" y="112" width="58" height="5" rx="1" fill="#fff2d8"/>
+<rect x="168" y="67" width="32" height="58" rx="2" fill="#00483f"/>
+<path fill="#419e8d" d="M172 71h24v37h-24z"/>
+<path fill="#6bc1aa" d="m172 93 19-22h5v6l-24 27z"/>
+<circle cx="193" cy="100" r="2" fill="#ffdb87"/>
+<rect x="96" y="27" width="118" height="11" rx="4" fill="#e89227"/>
+<path fill="#ffbf39" d="M98 30h114l13 22H85z"/>
+<path fill="#fff4d8" d="M114 30h17l-5 22h-21zm33 0h16l2 22h-20zm32 0h17l9 22h-21z"/>
+<path fill="#d78024" d="M85 52h140v4a10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0 10 10 0 0 1-20 0z"/>
+<path fill="#f9e5bf" d="M105 52h20v4a10 10 0 0 1-20 0zm40 0h20v4a10 10 0 0 1-20 0zm40 0h20v4a10 10 0 0 1-20 0z"/>
+<path fill="#76ca89" d="M78 116Q55 110 55 91q16 1 23 25m-1-3Q56 85 72 73q12 10 5 40Z"/>
+<path fill="#b0df86" d="M77 116Q76 91 92 89q0 18-15 27Z"/>
+<path fill="#ec9351" d="m66 112 3 18h15l4-18z"/><path stroke="#ffc77b" stroke-width="4" d="M64 112h25"/>
+<path fill="#ba682d" d="M199 108h46v22h-46z"/><path fill="#ec9946" d="M199 108h26v22h-26zm28 0h18v22h-18zm-17-22h23v21h-23z"/>
+<path fill="#ffcb74" d="M199 108l4-4h8v3h14v1zm11-22 5-4h20l-2 4zm17 22v-1h8v-3h6l4 4Z"/>
+<path fill="#ffe7a8" d="M219 86h5v9h-5zm-10 22h6v10h-6zm25 0h5v8h-5z"/>
+<path fill="#ae5c26" d="M233 86l3-4v25h-3z"/>
+</svg>`;
+const clothing={
+ kurti:'<path fill="#b02959" d="M37 7 24 13 8 38l12 7 12-17-8 46q26 6 52 0l-8-46 12 17 12-7-16-25-14-6Z"/><path fill="#ea5780" d="M36 8h27l3 20-2 10 8 36-44 1 8-37-2-10Z"/><path fill="#fff0bb" d="M39 7q11 24 22 0Z"/><path stroke="#ffdb87" stroke-width="3" fill="none" d="M38 6q12 30 24 0M50 21v14M26 68q23 5 48 0M12 34l11 7m54 0 11-7"/><path stroke="#ffe7a7" stroke-width="3" stroke-dasharray="3 8" d="M39 26v38m22-38v38M50 39v28"/>',
+ saree:'<g transform="rotate(-15 49 38)"><rect x="16" y="12" width="69" height="55" fill="#8e2344" rx="6"/><rect x="15" y="7" width="70" height="50" fill="#c92d4b" rx="5"/><path d="M15 42h70v14H15zM22 7h10v50H22z" fill="#f9b839"/><path fill="none" stroke-width="3" stroke="#fbe9a9" d="M15 40h70M34 7v50M16 61h68M20 7v50"/><path fill="#ffe39d" d="m52 12 5 9-5 9-5-9zm19 5 5 9-5 9-5-9z"/><path d="M19 49h64" stroke-dasharray="4 4" stroke-width="5" stroke="#b34430"/></g>',
+ thaan:[['#0b7172','#79c7c5'],['#2464a2','#76b2e5'],['#6941a3','#ad89df']].map(([a,b],k)=>`<g transform="translate(${k*13} ${k*13}) rotate(-27 42 43)"><path fill="${a}" d="M13 15h51q14 11 0 24H13z"/><path fill="${b}" d="M13 17h53l4 7H14Z"/><ellipse fill="${b}" cx="13" cy="27" rx="10" ry="12"/><ellipse fill="#f6d9aa" cx="13" cy="27" rx="6" ry="8"/><ellipse fill="#815632" cx="13" cy="27" rx="3" ry="4"/><path stroke="#fce6a2" stroke-width="4" d="M54 16q10 11 0 22"/></g>`).join(''),
+ bundle:['#197c72','#e77835','#d6336a','#4d51a4'].map((c,k)=>`<g transform="translate(0 ${45-k*12})"><path fill="${c}" d="M10 17q-5 9 4 12l57 2 20-10V11L32 9Z"/><path fill="white" opacity=".28" d="M10 17l57 4 24-10L32 9Z"/><path stroke="#ffe09e" stroke-width="2" fill="none" d="M15 25l52 3 22-10M54 20v10"/></g>`).join('')
+};
+function art(i){
+ if(i.photo)return '<img class="art" alt="" src="'+i.photo+'">';
+ const n=i.name.toLowerCase(),k=i.metre?'thaan':/kurti|कुर्ती|shirt/.test(n)?'kurti':/saree|sari|साड़ी/.test(n)?'saree':'bundle';
+ return '<svg viewBox="0 0 100 82" aria-hidden="true" class="art"><ellipse cx="50" cy="74" rx="41" ry="5" fill="#173828" opacity=".08"/>'+clothing[k]+'</svg>';
+}
+
+const KEY='myShop.offline.v1', MODES=['Cash','UPI','Udhar'], MAXQ=9999999, MAXP=9999999999;
+const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>s.trim().toLowerCase().replace(/\s+/g,' ');
+const money=p=>(p<0?'−':'')+'₹'+(Math.abs(p)/100).toLocaleString('en-IN',{minimumFractionDigits:p%100?2:0,maximumFractionDigits:2});
+const decimal=p=>String(Math.trunc(p/100))+(p%100?'.'+String(p%100).padStart(2,'0'):'');
+const day=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const clock=t=>new Date(t).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit',hour12:true});
+const stamp=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+function requireOK(ok,msg='This file is not a valid My Shop backup. No data changed.'){if(!ok)throw Error(msg)}
+const whole=(n,max=MAXQ)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+const validStr=(v,max,required=false)=>typeof v==='string'&&v.length<=max&&(!required||!!v.trim());
+const safeID=s=>typeof s==='string'&&/^[a-z0-9-]{4,50}$/.test(s);
+const sameCustomer=(a,b)=>norm(a.customer)===norm(b.customer)&&a.phone===b.phone;
+function validateOld(d){
+ requireOK(d&&d.version===1&&Array.isArray(d.items)&&Array.isArray(d.entries)&&['en-IN','hi-IN'].includes(d.language));
+ const ids=new Set(),names=new Set(),loans=new Map(),items=new Set();
+ for(const i of d.items){
+  requireOK(i&&safeID(i.id)&&!ids.has(i.id)&&validStr(i.name,80,true)&&!names.has(norm(i.name))&&validStr(i.location,120)&&typeof i.pin==='boolean'&&typeof i.sample==='boolean');
+  requireOK(whole(i.price,MAXP)&&i.price>0&&whole(i.cost,MAXP)&&[i.shop,i.godown,i.limit].every(n=>whole(n)));
+  requireOK(i.photo===''||(validStr(i.photo,24999)&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(i.photo)));
+  ids.add(i.id);items.add(i.id);names.add(norm(i.name));
+ }
+ let sum=0;
+ for(const e of d.entries){
+  requireOK(e&&safeID(e.id)&&!ids.has(e.id)&&whole(e.at,8640000000000000)&&validStr(e.day,10)&&/^\d{4}-\d\d-\d\d$/.test(e.day)&&new Date(e.day+'T12:00:00Z').toISOString().slice(0,10)===e.day&&MODES.includes(e.mode)&&whole(e.amount,Number.MAX_SAFE_INTEGER)&&e.amount>0);
+  ids.add(e.id);sum+=e.amount;requireOK(Number.isSafeInteger(sum),'Amount too large to save safely.');
+  if(e.mode==='Udhar'||e.kind==='payment')requireOK(validStr(e.customer,70,true)&&validStr(e.phone,15)&&/^(?:\d{10,15})?$/.test(e.phone));
+  if(e.kind==='sale'){
+   requireOK(items.has(e.item)&&validStr(e.name,80,true)&&whole(e.qty)&&e.qty>0&&whole(e.price,MAXP)&&whole(e.cost,MAXP)&&e.amount===e.price*e.qty);
+   sum+=e.cost*e.qty;requireOK(Number.isSafeInteger(sum),'Amount too large to save safely.');
+   if(e.mode==='Udhar')loans.set(e.id,{e,left:e.amount});
+  }else if(e.kind==='rush'){requireOK(e.mode==='Cash'&&e.amount<=MAXP)}
+  else{
+   requireOK(e.kind==='payment'&&e.mode!=='Udhar'&&Array.isArray(e.parts));
+   let paid=0;
+   for(const p of e.parts){
+    const l=loans.get(p.sale);requireOK(l&&sameCustomer(e,l.e)&&whole(p.amount,l.left)&&p.amount>0);
+    l.left-=p.amount;paid+=p.amount;
+   }
+   requireOK(paid===e.amount);
+  }
+ }
+ return d;
+}
+function notify(msg){
+ clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').hidden=false;
+ toastTimer=setTimeout(()=>$('toast').hidden=true,3600);
+}
+function fail(msg){
+ if(!$('overlay').hidden){$('formError').textContent=msg;$('formError').scrollIntoView({block:'nearest'})}
+ else notify(msg);
+}
+const btn=(act,label,id='',cls='',more='')=>`<button type="button" class="${cls}" data-act="${act}" data-id="${esc(id)}" ${more}>${label}</button>`;
+const field=(id,label,v='',type='text',extra='')=>`<label>${label}<input id="${id}" type="${type}" value="${esc(v)}" ${extra}></label>`;
+const numberField=(id,label,v='',isMoney=false)=>field(id,label,v,'text','inputmode="'+(isMoney?'decimal':'numeric')+'" maxlength="14" autocomplete="off"');
+const section=(label,right='')=>`<div class="sectionTitle"><h2>${label}</h2>${right}</div>`;
+const search=label=>`<div class="search">${icon('search')}<input type="search" id="search" aria-label="${label}" placeholder="${label}" value="${esc(query)}" autocomplete="off"></div>`;
+const empty=(title,msg='',action='')=>`<div class="panel empty"><h3>${title}</h3>${msg}${action}</div>`;
+function modal(title,html,submit,action){
+ closeModal();$('title').textContent=title;$('fields').innerHTML=html;
+ $('submitArea').innerHTML=submit?'<button class="primary full" type="submit" id="confirm">'+submit+'</button>':'';
+ $('submitArea').hidden=!submit;$('formError').textContent='';formAction=action;
+ $('overlay').hidden=false;document.body.classList.add('open');$('app').setAttribute('inert','');
+ $('dialog').scrollTop=0;$('dialog').focus({preventScroll:true});
+}
+function closeModal(){
+ if(stopSpeech)stopSpeech();
+ $('overlay').hidden=true;document.body.classList.remove('open');$('app').removeAttribute('inert');formAction=null;
+ $('fields').innerHTML='';$('submitArea').innerHTML='';
+}
+$('modalHead').querySelector('button').innerHTML=icon('close');
+$('form').onsubmit=e=>{e.preventDefault();$('formError').textContent='';try{if(formAction)formAction()}catch(err){fail(err.message)}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').hidden){e.preventDefault();closeModal()}});
+function readNum(id,label,currency=false,allowZero=true){
+ const v=$(id).value.trim();
+ requireOK((currency?/^\d+(?:\.\d{1,2})?$/:/^\d+$/).test(v),'Enter '+label+(currency?' in rupees, up to 2 decimal places.':' as a whole number.'));
+ const [a,b='']=v.split('.'),n=currency?Number(a)*100+Number(b.padEnd(2,'0')):Number(a);
+ requireOK(whole(n,currency?MAXP:MAXQ)&&(allowZero||n>0),'Check '+label+'. '+(!allowZero?'It must be above zero. ':'')+'Maximum '+(currency?money(MAXP):MAXQ)+'.');
+ return n;
+}
+function resetUndo(){undoStack=[];showUndo()}
+function showUndo(){
+ clearTimeout(undoTimer);
+ undoStack=undoStack.filter(u=>u.end>Date.now()&&entry(u.id));
+ const last=undoStack[undoStack.length-1],el=$('undo');
+ document.body.classList.toggle('hasUndo',!!last);el.hidden=!last;
+ if(!last)return;
+ const time=Math.max(1,last.end-Date.now());
+ el.style.setProperty('--life',time+'ms');
+ el.innerHTML='<span>'+esc(last.label)+'</span>'+btn('undo','UNDO',last.id);
+ el.hidden=true;void el.offsetWidth;el.hidden=false;
+ undoTimer=setTimeout(showUndo,time);
+}
+function addUndo(id,label){
+ $('toast').hidden=true;undoStack.push({id,label,end:Date.now()+5000});showUndo();
+}
+function photoData(file){
+ return new Promise((resolve,reject)=>{
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('Choose a readable photo.'))};
+  img.onload=()=>{
+   URL.revokeObjectURL(url);
+   try{
+    const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+    for(let side=420;side>=55;side=Math.floor(side*.76)){
+     const scale=Math.min(1,side/Math.max(img.naturalWidth,img.naturalHeight));
+     canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+     ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+     for(const quality of [.89,.81,.74,.67,.60,.53]){
+      const data=canvas.toDataURL('image/jpeg',quality);
+      if(data.startsWith('data:image/jpeg;base64,')&&data.length<25000){resolve(data);return}
+     }
+    }
+    reject(Error('Use a smaller JPG photo.'));
+   }catch{reject(Error('Could not resize the photo. Try a smaller JPG.'))}
+  };img.src=url;
+ });
+}
+function whatsapp(message,phone=''){
+ const url='https://wa.me/'+phone+'?text='+encodeURIComponent(message);
+ modal('Share on WhatsApp','<textarea id="message" rows="7" aria-label="Message" readonly>'+esc(message)+'</textarea><p class="muted">WhatsApp needs a connection to send. You can also copy this text now.</p><a class="btn primary full" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>'+btn('copy','Copy message','message','full'));
+}
+function share(message,phone=''){
+ // Allow the Android host to handle the WhatsApp link, and retain a copy if it cannot.
+ whatsapp(message,phone);
+ $('fields').querySelector('a').click();
+}
+async function copyText(el){
+ el.focus();el.select();el.setSelectionRange(0,el.value.length);
+ try{
+  if(!document.execCommand('copy'))await navigator.clipboard.writeText(el.value);
+  if(el.isConnected)$('fields').querySelector('[data-act=copy]').textContent='Copied';
+ }catch{fail('Select the text and use Copy on your phone.')}
+}
+
+const PROFILE='cloth.profile.3', configured=!!(FIREBASE_CONFIG.apiKey&&FIREBASE_CONFIG.appId&&FIREBASE_CONFIG.projectId);
+const QMAX=999999999,PMAX=9999999999;
+const sum=(xs,f=x=>x.amount)=>xs.reduce((s,x)=>s+f(x),0);
+const qty=n=>String(n/100),unit=i=>i.metre?'m':'pcs',amountFor=(rate,q)=>Math.round(rate*q/100);
+const idOK=s=>safeID(s),validQty=(n,m)=>whole(n,QMAX)&&(m||n%100===0);
+const positive=(n,max=PMAX)=>whole(n,max)&&n>0;
+const validPhoto=p=>p===''||(validStr(p,24999)&&/^data:image\/jpeg;base64,\/9j\/[A-Za-z0-9+/]+=*$/.test(p));
+const lineQty=l=>l.sets?qty(l.q/l.pack)+' set'+(l.q===l.pack*100?'':'s')+' ('+qty(l.q)+' pcs)':qty(l.q)+' '+unit(l);
+const lineName=l=>l.name+(l.lot?' · '+l.lot:'');
+const customerKey=e=>JSON.stringify([norm(e.customer),e.phone]);
+const activeBill=e=>e.kind==='bill';
+let profile=null, records=[], db={items:[],entries:[],issues:[],stock:[]}, tab=0,mode='Cash',filter=0,query='',period=0,retail=false,cart=[],lastSale='',tally=null,today=day(),undoStack=[],undoTimer,toastTimer,formAction,stopSpeech,writing=false,revision=0;
+const item=id=>db.items.find(i=>i.id===id),entry=id=>db.entries.find(e=>e.id===id),low=i=>i.shop+i.godown<=i.limit;
+function eventOf(kind,fields={},by=profile?.name||'Setup'){
+ return {id:uid(),seq:(records.at(-1)?.seq||0)+1,at:Date.now(),day:day(),by,kind,...fields};
+}
+function seed(){
+ return [
+ ['Cotton Kurti Set','KT-104',425,595,330,32,64,4,false,12],
+ ['Banarasi Saree','BS-09',1250,1690,950,12,18,1,false,6],
+ ['Unstitched Suit Thaan','ST-212',145,195,105,24.5,60,1,true,15],
+ ['Dupatta Bundle','DP-06',95,155,68,6,3,6,false,12],
+ ['Printed Cotton','PC-28',90,125,62,4.5,3,1,true,10]
+ ].map(([name,lot,price,retail,cost,shop,godown,pack,metre,limit],k)=>({
+ ...eventOf('stock',{},'Sample'),seq:k+1,item:'demo-'+k,shop:shop*100,godown:godown*100,
+ patch:{name,lot,price:price*100,retail:retail*100,cost:cost*100,pack,metre,location:'Godown '+(k%2+1)+' – Rack '+String.fromCharCode(65+k)+' – Shelf '+(k+1),limit:limit*100,pin:k<4,sample:true,photo:''},action:'Opening stock'
+ }));
+}
+function legacy(d){
+ validateOld(d);
+ if(d.items.length&&d.items.every(i=>i.sample)&&!d.entries.length)return seed();
+ const list=d.items.map((i,k)=>{
+  const {id,shop,godown,limit,...rest}=i;
+  return {...eventOf('stock',{},'Previous app'),seq:k+1,item:id,shop:100*(shop+sum(d.entries.filter(e=>e.item===id),e=>e.qty)),godown:godown*100,action:'Imported',patch:{...rest,limit:limit*100,retail:0,lot:'',metre:false,pack:1}};
+ });
+ for(const e of d.entries){
+  const base={id:e.id,seq:list.length+1,at:e.at,day:e.day,by:'Previous app',kind:e.kind,amount:e.amount,customer:e.customer||'',phone:e.phone||''};
+  if(e.kind==='sale')Object.assign(base,{kind:'bill',retail:false,cash:e.mode==='Cash'?e.amount:0,upi:e.mode==='UPI'?e.amount:0,lines:[{item:e.item,name:e.name,lot:'',metre:false,pack:1,sets:false,q:e.qty*100,price:e.price,cost:e.cost,discount:0,amount:e.amount}]});
+  else if(e.kind==='payment')Object.assign(base,{parts:e.parts,mode:e.mode});
+  list.push(base);
+ }
+ return list;
+}
+function checkItem(i){
+ requireOK(idOK(i.id)&&validStr(i.name,80,true)&&validStr(i.lot,60)&&validStr(i.location,120)&&validPhoto(i.photo));
+ requireOK(positive(i.price)&&whole(i.retail,PMAX)&&whole(i.cost,PMAX)&&positive(i.pack,9999)&&typeof i.metre==='boolean'&&(!i.metre||i.pack===1)&&validQty(i.limit,i.metre)&&typeof i.pin==='boolean'&&typeof i.sample==='boolean');
+}
+function validParty(e){return validStr(e.customer,70,true)&&validStr(e.phone,15)&&/^(?:\d{10,15})?$/.test(e.phone)}
+function checkLine(l,i){
+ requireOK(i&&l.metre===i.metre&&validStr(l.name,80,true)&&validStr(l.lot,60)&&positive(l.pack,9999)&&typeof l.sets==='boolean'&&(!l.sets||(!l.metre&&l.q%(100*l.pack)===0)));
+ requireOK(validQty(l.q,l.metre)&&l.q>0&&positive(l.price)&&whole(l.cost,PMAX)&&whole(l.discount,PMAX)&&Number.isSafeInteger(l.price*l.q)&&Number.isSafeInteger(l.cost*l.q)&&positive(l.amount,Number.MAX_SAFE_INTEGER)&&l.amount===amountFor(l.price,l.q)-l.discount);
+}
+function returnValues(b,index,q){
+ const l=b.lines[index],before=b.back[index],after=before+q;
+ requireOK(l&&validQty(q,l.metre)&&q>0&&after<=l.q,'More than the remaining quantity.');
+ const part=n=>Number((BigInt(l.amount)*BigInt(n)+BigInt(Math.floor(l.q/2)))/BigInt(l.q));
+ const amount=part(after)-part(before),credit=Math.min(b.left,amount);
+ return {amount,credit,refund:amount-credit,cost:amountFor(l.cost,after)-amountFor(l.cost,before)};
+}
+function ordered(a,b){return a.seq-b.seq||(a.id<b.id?-1:a.id>b.id?1:0)}
+// Replay independent changes in causal order. Negative stock remains visible after simultaneous offline sales.
+function replay(list){
+ const items=new Map(),entries=new Map(),stock=[],issues=[],seen=new Set(),removed=new Set(),cleared=new Set(),linked=new Set();
+ for(const r of list){
+  requireOK(r&&idOK(r.id)&&!seen.has(r.id)&&positive(r.seq,Number.MAX_SAFE_INTEGER-1)&&whole(r.at,8640000000000000)&&validStr(r.day,10)&&/^\d{4}-\d\d-\d\d$/.test(r.day)&&new Date(r.day+'T12:00Z').toISOString().slice(0,10)===r.day&&validStr(r.by,48,true));
+  seen.add(r.id);
+  if(r.kind==='void'){requireOK(idOK(r.target)&&r.target!==r.id&&seen.has(r.target));removed.add(r.target)}
+  if(r.kind==='clear'){requireOK(Array.isArray(r.ids)&&r.ids.every(idOK));for(const id of r.ids)cleared.add(id)}
+ }
+ let gross=0;
+ for(const r of list){
+  if(removed.has(r.id)||r.kind==='void'||r.kind==='clear')continue;
+  const conflict=msg=>issues.push({...r,msg});
+  if(r.kind==='stock'){
+   const old=items.get(r.item),p=r.patch;
+   requireOK(p&&typeof p==='object'&&Object.keys(p).every(k=>['name','lot','price','retail','cost','pack','metre','location','limit','pin','sample','photo'].includes(k))&&validStr(r.action,50,true));
+   const i={...old,...p,id:r.item,shop:(old?.shop||0)+r.shop,godown:(old?.godown||0)+r.godown};
+   checkItem(i);
+   requireOK(validQty(Math.abs(r.shop),i.metre)&&validQty(Math.abs(r.godown),i.metre)&&Number.isSafeInteger(i.shop)&&Number.isSafeInteger(i.godown)&&(!old||i.metre===old.metre));
+   items.set(i.id,i);stock.push({...r,name:i.name,lot:i.lot,metre:i.metre});
+   continue;
+  }
+  if(r.kind==='bill'){
+   requireOK(Array.isArray(r.lines)&&r.lines.length&&r.lines.length<=150&&validStr(r.customer,70)&&validStr(r.phone,15)&&/^(?:\d{10,15})?$/.test(r.phone)&&typeof r.retail==='boolean');
+   r.lines.forEach(l=>checkLine(l,items.get(l.item)));
+   requireOK(positive(r.amount,Number.MAX_SAFE_INTEGER)&&sum(r.lines)===r.amount&&whole(r.cash,r.amount)&&whole(r.upi,r.amount-r.cash));
+   const left=r.amount-r.cash-r.upi;
+   requireOK(!left||validParty(r));
+   for(const l of r.lines)items.get(l.item).shop-=l.q;
+   entries.set(r.id,{...r,left,initial:left,back:r.lines.map(()=>0),returned:0,profit:r.amount-sum(r.lines,l=>amountFor(l.cost,l.q))});
+   gross+=r.amount+sum(r.lines,l=>amountFor(l.cost,l.q));
+  }else if(r.kind==='rush'){
+   requireOK(positive(r.amount));entries.set(r.id,{...r,cash:r.amount,upi:0,profit:0,initial:0});
+  }else if(r.kind==='payment'){
+   requireOK(validParty(r)&&['Cash','UPI'].includes(r.mode)&&Array.isArray(r.parts)&&positive(r.amount,Number.MAX_SAFE_INTEGER)&&sum(r.parts)===r.amount&&new Set(r.parts.map(p=>p.sale)).size===r.parts.length&&r.parts.every(p=>idOK(p.sale)&&positive(p.amount,Number.MAX_SAFE_INTEGER)));
+   if(!r.parts.every(p=>{const b=entries.get(p.sale);return b?.kind==='bill'&&sameCustomer(b,r)&&b.left>=p.amount})){conflict('Payment overlaps another payment or return');continue}
+   for(const p of r.parts){entries.get(p.sale).left-=p.amount;linked.add(p.sale)}
+   entries.set(r.id,r);
+  }else if(r.kind==='return'){
+   const b=entries.get(r.sale);
+   requireOK(idOK(r.sale)&&whole(r.index,149)&&positive(r.q,QMAX)&&whole(r.refund,Number.MAX_SAFE_INTEGER)&&whole(r.credit,Number.MAX_SAFE_INTEGER));
+   if(!b||!b.lines?.[r.index]||r.q+b.back[r.index]>b.lines[r.index].q){conflict('Return overlaps another return or undo');continue}
+   const v=returnValues(b,r.index,r.q);
+   if(v.refund!==r.refund||v.credit!==r.credit){conflict('Payment or return changed the refund');continue}
+   const l=b.lines[r.index];items.get(l.item).shop+=r.q;b.back[r.index]+=r.q;b.returned+=v.amount;b.left-=v.credit;linked.add(b.id);
+   entries.set(r.id,{...r,...v,name:l.name,lot:l.lot,metre:l.metre,customer:b.customer,profit:v.cost-v.amount});
+  }else throw Error('Unknown record type.');
+  requireOK(Number.isSafeInteger(gross),'Shop totals are too large.');
+ }
+ // Never split a real bill if another phone cleared samples while this one was offline.
+ for(const id of cleared)if(!items.get(id)?.sample)cleared.delete(id);
+ let keep=true;
+ while(keep){
+  keep=false;
+  for(const e of entries.values())if(e.kind==='bill'&&e.lines.some(l=>!cleared.has(l.item)))
+   for(const l of e.lines)if(cleared.delete(l.item))keep=true;
+ }
+ const hidden=new Set();
+ for(const e of entries.values())if(e.kind==='bill'&&e.lines.every(l=>cleared.has(l.item)))hidden.add(e.id);
+ for(const e of entries.values()){
+  
+  if(e.kind==='return'&&hidden.has(e.sale))hidden.add(e.id);
+  if(e.kind==='payment'&&e.parts.some(p=>hidden.has(p.sale))){
+   const parts=e.parts.filter(p=>!hidden.has(p.sale));
+   if(parts.length)entries.set(e.id,{...e,parts,amount:sum(parts)});else hidden.add(e.id);
+  }
+ }
+ return {items:[...items.values()].filter(i=>!cleared.has(i.id)),entries:[...entries.values()].filter(e=>!hidden.has(e.id)),stock:stock.filter(e=>!cleared.has(e.item)),issues,linked,removed};
+}
+function readQty(id,metre,allowZero=false){
+ const v=$(id).value.trim();
+ requireOK((metre?/^\d+(?:\.\d{1,2})?$/:/^\d+$/).test(v),metre?'Enter metres with up to two decimal places.':'Enter a whole number of pieces or sets.');
+ const n=Math.round(Number(v)*100);
+ requireOK(validQty(n,metre)&&(allowZero||n>0),'Check the quantity entered.');return n;
+}
+function balances(){
+ const groups=new Map();
+ for(const b of db.entries)if(b.kind==='bill'&&b.left>0){
+  const key=customerKey(b);
+  if(!groups.has(key))groups.set(key,{id:b.id,customer:b.customer,phone:b.phone,total:0,parts:[],first:b.at});
+  const g=groups.get(key);g.total+=b.left;g.parts.push({sale:b.id,amount:b.left});
+ }
+ return [...groups.values()];
+}
+function showError(){
+ const a=db.items.filter(i=>i.shop<0||i.godown<0);
+ $('warning').textContent=[syncError,a.length?'Check negative stock after sync: '+a.map(lineName).join(', '):'',db.issues.length?'Review '+db.issues.length+' conflicting changes in Daily Report. They are not counted.':''].filter(Boolean).join('\n');
+}
+function complete(r,msg){
+ closeModal();today=day();tally=null;render();showUndo();if(msg)notify(msg);
+}
+
+
+
+// The journal also works when a cold offline start cannot fetch the Firebase SDK.
+// A local write is visible only after durable storage accepts it.
+let disk=null,pending=new Set(),net=null,sdk=null,auth=null,fs=null,root=null,serverReady=false,syncError='',stopRoot,stopBook,connection=0,attempt=0,connecting=false,retryTimer,queue=Promise.resolve(),pushing=false,busySetup=false;
+const online=()=>navigator.onLine!==false;
+function paintStatus(){
+ const el=$('status'),live=online()&&profile?.owner&&serverReady&&!syncError;
+ const busy=online()&&!syncError&&(connecting||busySetup||profile?.owner&&(!serverReady||pending.size));
+ el.className='plain status '+(busy?'busy':live?'online':'');
+ el.innerHTML='<i></i>'+(busy?'Syncing…':live?'Synced':'Offline');
+}
+function serial(job){
+ const run=queue.then(job);queue=run.catch(()=>{});return run;
+}
+function storageError(){return Error('Device storage could not save this change. Check free space and download a backup.')}
+async function openDisk(){
+ if(!window.indexedDB)return;
+ disk=await new Promise((resolve,reject)=>{
+  const req=indexedDB.open('ClothShop3',1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('journal',{keyPath:['book','id']}).createIndex('byBook','book');
+  req.onerror=()=>reject(storageError());req.onsuccess=()=>resolve(req.result);
+ });
+}
+async function storeRows(book,list,dirty=false){
+ if(!list.length)return;
+ if(!disk){
+  const key=PROFILE+'.'+book,rows=new Map(JSON.parse(localStorage.getItem(key)||'[]').map(x=>[x.id,x]));
+  for(const r of list)rows.set(r.id,{id:r.id,r,dirty});
+  try{localStorage.setItem(key,JSON.stringify([...rows.values()]))}catch{throw storageError()}return;
+ }
+ return new Promise((resolve,reject)=>{
+  const tx=disk.transaction('journal','readwrite'),store=tx.objectStore('journal');
+  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(storageError());
+  for(const r of list)store.put({book,id:r.id,r,dirty});
+ });
+}
+function loadRows(book){
+ if(!disk)return JSON.parse(localStorage.getItem(PROFILE+'.'+book)||'[]');
+ return new Promise((resolve,reject)=>{
+  const q=disk.transaction('journal').objectStore('journal').index('byBook').getAll(book);
+  q.onerror=()=>reject(storageError());q.onsuccess=()=>resolve(q.result);
+ });
+}
+function remember(p){localStorage.setItem(PROFILE,JSON.stringify(p));profile=p}
+function useRecords(list,state){records=list;db=state;revision++;tally=null}
+async function install(p,list){
+ const sorted=list.slice().sort(ordered),state=replay(sorted);
+ await storeRows(p.book,sorted);
+ remember(p);pending.clear();useRecords(sorted,state);mode='Cash';cart=[];retail=false;lastSale='';period=0;resetUndo();
+}
+async function commit(r,after){
+ if(writing)return;
+ writing=true;
+ const before=revision;
+ try{
+  await serial(async()=>{
+   requireOK(before===revision,'Data changed while saving. Check and retry.');
+   requireOK(profile&&!profile.frozen,'Open Shop Setup to review the changed shop.');
+   const next=[...records,r],state=replay(next);
+   requireOK(!state.issues.some(x=>!db.issues.some(old=>old.id===x.id)),'This would affect a newer payment or return. Check the latest entries first.');
+   requireOK(!state.items.some(i=>(i.shop<0&&i.shop<(item(i.id)?.shop||0))||(i.godown<0&&i.godown<(item(i.id)?.godown||0))),'Not enough stock. Check Shop and Godown quantities.');
+   await storeRows(profile.book,[r],!!profile.owner);
+   if(profile.owner)pending.add(r.id);
+   useRecords(next,state);paintStatus();after(r);
+  });
+  flush();
+ }catch(e){fail(e.message)}finally{writing=false}
+}
+function stopNetwork(){
+ connection++;clearTimeout(retryTimer);stopRoot?.();stopBook?.();stopRoot=stopBook=null;serverReady=false;root=null;connecting=false;paintStatus();
+}
+function explain(e){
+ const code=e.code||'';
+ if(/invalid-credential|email-already-in-use|wrong-password/.test(code))return 'The shop code or PIN did not match. Check both and try again.';
+ if(/operation-not-allowed/.test(code))return 'Enable Email/Password in Firebase Authentication.';
+ if(/permission-denied/.test(code))return 'Firestore refused access. Publish the shop rules and check the project.';
+ if(/too-many-requests/.test(code))return 'Too many attempts. Please try again later.';
+ if(/api-key|invalid-api/.test(code))return 'Check the Firebase web configuration.';
+ if(/Failed to fetch|dynamically imported|network-request-failed|unavailable/i.test(code+' '+e.message))return 'Unable to reach Firebase. Check internet access and retry.';
+ return e.message||'Could not connect. Check Firebase settings.';
+}
+function retry(e){
+ stopNetwork();syncError=explain(e)+' Changes stay on this phone until synced.';paintStatus();showError();
+ if(profile?.owner&&!profile.frozen)retryTimer=setTimeout(reconnect,30000);
+}
+async function modules(){
+ if(fs)return;
+ requireOK(configured,'Paste the Firebase web config to enable sync.');
+ const base='https://www.gstatic.com/firebasejs/12.6.0/firebase-',v=attempt++?'?retry='+Date.now():'';
+ const [A,B,C]=await Promise.all(['app','auth','firestore'].map(x=>import(base+x+'.js'+(x==='app'?'':v))));
+ const app=A.getApps().find(a=>a.name==='cloth')||A.initializeApp(FIREBASE_CONFIG,'cloth');
+ sdk=C;net=B;
+ auth=B.getAuth(app);
+ try{fs=C.initializeFirestore(app,{localCache:C.persistentLocalCache({tabManager:C.persistentMultipleTabManager()})})}
+ catch{fs=C.getFirestore(app)}
+ await auth.authStateReady();
+}
+async function credentials(code,pin){
+ requireOK(globalThis.crypto?.subtle,'Use a secure HTTPS page or a trusted local WebView to connect.');
+ const enc=new TextEncoder(),key=await crypto.subtle.importKey('raw',enc.encode(pin),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('Cloth3:'+FIREBASE_CONFIG.projectId+':'+code),iterations:210000},key,256);
+ return [code+'@myshop.invalid','Shop!'+Array.from(new Uint8Array(bits),v=>v.toString(16).padStart(2,'0')).join('')];
+}
+async function login(code,pin){
+ await modules();
+ const [email,password]=await credentials(code,pin);
+ try{return (await net.signInWithEmailAndPassword(auth,email,password)).user.uid}
+ catch(e){
+  if(!['auth/user-not-found','auth/invalid-credential','auth/invalid-login-credentials'].includes(e.code))throw e;
+  return (await net.createUserWithEmailAndPassword(auth,email,password)).user.uid;
+ }
+}
+function collectionFor(ref,book){return sdk.collection(ref,'books',book,'records')}
+async function publish(ref,list,previous,name){
+ // Prepare a replacement first. A single pointer switch exposes the complete backup.
+ const book=uid(),dest=collectionFor(ref,book);
+ for(let i=0;i<list.length;i+=120){
+  const batch=sdk.writeBatch(fs);
+  for(const r of list.slice(i,i+120))batch.set(sdk.doc(dest,r.id),r);
+  await batch.commit();
+ }
+ await sdk.runTransaction(fs,async tx=>{
+  const current=await tx.get(ref);
+  requireOK((current.data()?.book||null)===previous,'Another phone changed the shop. Reopen and try again.');
+  tx.set(ref,{book,by:name,at:Date.now()});
+ });
+ return book;
+}
+function observe(owner){
+ stopNetwork();const token=connection;
+ syncError='';connecting=false;root=sdk.doc(fs,'shops',owner);paintStatus();showError();
+ stopRoot=sdk.onSnapshot(root,{includeMetadataChanges:true},snap=>{
+  if(token!==connection)return;
+  if(snap.metadata.fromCache||snap.metadata.hasPendingWrites){paintStatus();return}
+  const gen=snap.data()?.book;
+  if(!idOK(gen))return retry(Error('Shop data unavailable. Check setup.'));
+  if(gen!==profile.book){
+   serverReady=false;paintStatus();
+   serial(async()=>{
+    if(token!==connection)return;
+    if(pending.size){
+     stopNetwork();remember({...profile,frozen:true});syncError='Another phone restored a backup. Download your local backup before switching to the restored shop in the header.';showError();return;
+    }
+    const rows=await sdk.getDocsFromServer(collectionFor(root,gen));
+    if(token!==connection)return;
+    closeModal();await install({...profile,book:gen},rows.docs.map(x=>x.data()));go(0);observe(owner);notify('Shared backup restored.');
+   }).catch(retry);return;
+  }
+  if(stopBook){paintStatus();return}
+  stopBook=sdk.onSnapshot(collectionFor(root,gen),{includeMetadataChanges:true},snapshot=>{
+   if(token!==connection)return;
+   if(snapshot.metadata.fromCache){serverReady=false;paintStatus();return}
+   serial(async()=>{
+    if(token!==connection)return;
+    const known=new Set(records.map(r=>r.id)),incoming=[],confirmed=[];
+    for(const doc of snapshot.docs){
+     if(doc.metadata.hasPendingWrites)continue;
+     if(known.has(doc.id)&&!pending.has(doc.id))continue;
+     const r=doc.data();requireOK(doc.id===r.id);
+     if(!known.has(doc.id))incoming.push(r);else confirmed.push(r);
+    }
+    const merged=incoming.length?[...records,...incoming].sort(ordered):records;
+    const state=incoming.length?replay(merged):db;
+    await storeRows(gen,[...incoming,...confirmed]);
+    for(const r of confirmed)pending.delete(r.id);
+    if(incoming.length){useRecords(merged,state);refreshRemote()}
+    serverReady=true;syncError='';showError();paintStatus();
+   }).then(flush).catch(retry);
+  },e=>{if(token===connection)retry(e)});
+ },e=>{if(token===connection)retry(e)});
+}
+async function flush(){
+ if(pushing||!online()||!serverReady||!root||!pending.size||profile.frozen)return;
+ pushing=true;const token=connection,gen=profile.book;
+ try{
+  while(token===connection&&pending.size&&serverReady&&online()){
+   const rows=records.filter(r=>pending.has(r.id)).slice(0,80);
+   if(!rows.length)break;
+   const dest=collectionFor(root,gen),batch=sdk.writeBatch(fs);
+   for(const r of rows)batch.set(sdk.doc(dest,r.id),r);
+   await batch.commit();
+   if(token!==connection)break;
+   await serial(async()=>{await storeRows(gen,rows);for(const r of rows)pending.delete(r.id);paintStatus()});
+  }
+ }catch(e){if(token===connection)retry(e)}
+ finally{pushing=false;if(token!==connection)flush()}
+}
+async function reconnect(){
+ if(!profile?.owner||profile.frozen||!online()||connecting||busySetup||document.body.classList.contains('setup'))return paintStatus();
+ clearTimeout(retryTimer);connecting=true;syncError='';paintStatus();
+ try{
+  requireOK(profile.project===FIREBASE_CONFIG.projectId,'Restore the original Firebase configuration.');
+  await modules();
+  requireOK(auth.currentUser?.uid===profile.owner,'Sign in again using the header.');observe(profile.owner);
+ }catch(e){retry(e)}
+}
+window.addEventListener('online',()=>{if(profile?.owner)reconnect();else paintStatus()});
+window.addEventListener('offline',()=>{serverReady=false;paintStatus()});
+function initialRecords(){
+ const old=localStorage.getItem(KEY);
+ return old?legacy(JSON.parse(old)):seed();
+}
+function syncGuide(){
+ return `<details class="panel"><summary>Firebase setup &amp; Firestore rules</summary>
+ <ol class="stack">
+ <li>Create a dedicated Firebase Spark project and register a Web app. Copy the web configuration.</li>
+ <li>Enable Email/Password in Authentication → Sign-in method.</li>
+ <li>Create the default Cloud Firestore database in production mode. Publish the rules below in its Rules tab.</li>
+ <li>Replace the FIREBASE_CONFIG object at the top of this file’s script with your web configuration. Use the same file on both phones.</li>
+ <li>Connect online. Open the first phone and wait for Synced. Open the second with the same private code and PIN, using a different name.</li>
+ </ol>
+ <p>Use trusted phones. The PIN is shared and the shop stays signed in. Do not share the shop code publicly.</p>
+ <label>Firestore rules<textarea id="rulesText" readonly rows="9" spellcheck="false">${esc(RULES)}</textarea></label>
+ ${btn('rulesCopy','Copy rules','','soft full')}</details>`;
+}
+function setup(){
+ document.body.classList.add('setup');$('warning').textContent='';$('nav').innerHTML='';paintStatus();
+ $('main').innerHTML=`<div id="setup" class="stack">
+ <div class="banner"><div class="salesnum"><h1>Shop Setup</h1><b>Wholesale &amp; retail</b></div>${shopArt}</div>
+ <form class="panel stack" id="join" novalidate>
+ <p>${configured?'Use the same shop code and PIN on both phones. Use a different name on each.':'This copy works on one phone until you add your Firebase config.'}</p>
+ ${field('code','Shop Code',profile?.code||'','text','maxlength="48" placeholder="sharma-cloth-01" autocapitalize="none" autocomplete="off"')}
+ ${field('pass','4-digit PIN','','password','maxlength="4" inputmode="numeric" autocomplete="off" placeholder="••••"')}
+ ${field('who','Your Name',profile?.name||'','text','maxlength="48" placeholder="Papa or Son" autocomplete="off"')}
+ <div class="red" role="alert" id="setupMsg"></div>
+ <button type="submit" id="enter" class="primary full">${configured?'Open or create shop':'Start on this phone'}</button>
+ ${profile?btn('back','Back to shop','','full'):''}
+ <small>${configured?'First connection needs internet. Choose a private shop code that is hard to guess.':'The PIN is for connecting to Firebase. This local copy stays open on this phone.'}</small></form>
+ ${syncGuide()}</div>`;
+ $('join').onsubmit=async e=>{
+  e.preventDefault();if(busySetup)return;
+  const code=norm($('code').value),name=$('who').value.trim(),pin=$('pass').value;
+  const button=$('enter'),msg=$('setupMsg');msg.textContent='';
+  busySetup=true;button.disabled=true;paintStatus();
+  try{
+   requireOK(/^[a-z0-9][a-z0-9_-]{2,47}$/.test(code),'Use 3–48 letters, numbers, hyphens or underscores.');
+   requireOK(/^\d{4}$/.test(pin),'Enter a four-digit PIN.');
+   requireOK(validStr(name,48,true),'Enter your name.');
+   if(profile)requireOK(profile.code===code,'Use the original shop code '+profile.code+' to reconnect.');
+   if(!configured){
+    requireOK(!profile?.owner,'Restore the Firebase configuration first.');
+    await install({code,name,owner:'',book:uid()},initialRecords());
+   }else{
+    requireOK(online(),'Connect once to open this shop.');button.textContent='Connecting…';
+    const owner=await login(code,pin),ref=sdk.doc(fs,'shops',owner);
+    if(profile?.owner)requireOK(owner===profile.owner,'Wrong shop. Check the original project.');
+    const snap=await sdk.getDocFromServer(ref);
+    let book=snap.data()?.book;
+    if(profile?.owner&&profile.book===book){
+     remember({...profile,name,frozen:false});
+    }else{
+     let rows;
+     if(!snap.exists()){
+      requireOK(!profile?.owner,'Original shop not found.');
+      rows=profile?records:initialRecords();book=await publish(ref,rows,null,name);
+     }else{
+      requireOK(idOK(book));
+      if(profile&&!profile.owner&&!confirm('A shared shop already exists. Open it instead of this phone’s local data? Save a backup first if needed.'))return;
+      rows=(await sdk.getDocsFromServer(collectionFor(ref,book))).docs.map(x=>x.data());
+     }
+     await install({owner,project:FIREBASE_CONFIG.projectId,book,name,code},rows);
+    }
+   }
+   document.body.classList.remove('setup');go(0);if(profile.owner)observe(profile.owner);
+  }catch(e){msg.textContent=explain(e)}
+  finally{busySetup=false;button.disabled=false;button.textContent=configured?'Open or create shop':'Start on this phone';paintStatus()}
+ };
+}
+function account(){
+ if(!profile)return;
+ modal('My Shop',`<h3>${esc(profile.code)}</h3><p>${profile.owner?pending.size+' changes waiting to sync.':'Saved on this phone. Add the Firebase config to connect.'}</p>
+ ${field('changeName','Your Name',profile.name,'text','maxlength="48"')}
+ ${profile.owner?btn('retry','Retry sync','','soft full'):''}
+ ${btn('backup','Download Backup (.json)','','full')}
+ ${configured?btn('signin',profile.frozen?'Open restored shop':profile.owner?'Sign in again':'Connect this shop','','full'):''}
+ ${syncGuide()}`,'Save Name',()=>{
+  const name=$('changeName').value.trim();requireOK(validStr(name,48,true),'Enter your name.');remember({...profile,name});closeModal();render();
+ });
+}
+async function boot(){
+ try{
+  await openDisk();profile=JSON.parse(localStorage.getItem(PROFILE)||'null');
+  if(!profile)return setup();
+  const rows=await loadRows(profile.book),list=rows.map(x=>x.r).sort(ordered);
+  pending=new Set(rows.filter(x=>x.dirty).map(x=>x.id));
+  useRecords(list,replay(list));
+  if(profile.frozen)syncError='Another phone restored a backup. Save your backup, then open the restored shop in the header.';
+  render();paintStatus();if(profile.owner)reconnect();else if(configured)notify('Tap Offline to connect your shop.');
+ }catch(e){$('warning').textContent='Unable to open saved data. '+explain(e)+' Enable device storage and reopen.'}
+}
+
+
+
+function render(){
+ if(!profile||document.body.classList.contains('setup'))return;
+ $('nav').innerHTML=['Quick Sell','Stock &amp; Godown','Daily Report'].map((s,i)=>btn('tab','<span>'+icon(['cart','box','chart'][i])+'</span>'+s,i,'tab',tab===i?'aria-current="page"':'')).join('');
+ if(!tab)quick();else if(tab===1)stock();else report();
+ paintStatus();showError();
+}
+function refreshRemote(){
+ const el=document.activeElement,focus=el?.id,caret=el?.selectionStart;
+ const values=[...document.querySelectorAll('#main input:not([type=file])')].map(x=>[x.id,x.value]);
+ render();showUndo();
+ for(const [id,v] of values)if(id&&$(id)){$(id).value=v;if($(id).dataset.qty)updatePrice($(id).dataset.qty)}
+ if(focus&&$(focus)&&$('overlay').hidden){$(focus).focus({preventScroll:true});if(caret!=null)$(focus).setSelectionRange(caret,caret)}
+}
+function go(n){
+ if(n!==0&&!cart.length)retail=false;
+ query='';filter=0;tab=n;render();window.scrollTo(0,0);
+}
+const rate=i=>retail&&i.retail?i.retail:i.price;
+const priceText=i=>money(rate(i))+' / '+(i.metre?'m':'pc');
+const stockLine=i=>`<span class="line ${i.shop<=0?'zero':i.shop<=i.limit?'low':''}">Shop: ${qty(i.shop)} ${unit(i)}</span>`;
+const step=(id,q,label)=>`<div class="step">${btn('minus','−',id,'','aria-label="Decrease quantity"')}<input id="qty-${id}" inputmode="decimal" maxlength="12" aria-label="${esc(label)} quantity" value="${q}" data-qty="${id}">${btn('plus','+',id,'','aria-label="Increase quantity"')}</div>`;
+const payments=()=>MODES.map((m,j)=>btn('mode',icon(['cash','upi','book'][j])+m,m,'mode','aria-pressed="'+(m===mode)+'"')).join('');
+const lotText=i=>'<span class="lot">'+esc(i.lot)+(i.lot&&i.pack>1?' · ':'')+(i.pack>1?i.pack+'/set':'')+'</span>';
+function quick(){
+ const sales=db.entries.filter(e=>e.day===today&&e.kind!=='payment'),total=money(sum(sales,e=>e.kind==='return'?-e.amount:e.amount)),count=sales.filter(activeBill).length;
+
+ $('main').innerHTML=`<div class="banner ${total.length>8?'long':''}"><div class="salesnum"><b>Today’s Sales</b><strong>${total}</strong><div class="sub">${icon('cart')}${count} bill${count===1?'':'s'}</div></div>${shopArt}</div>
+ <div class="tools"><div class="modes" role="group" aria-label="Payment and pricing">${payments()}${btn('retail',retail?'Retail ✓':'Retail Sale','','mode retail','aria-pressed="'+retail+'"')}</div>
+ <div class="row">${search('Item or lot no.')}${btn('speak',icon('mic')+'Speak Sale','','speak sun')}</div></div>
+ ${retail?'<div class="notice" style="margin-top:10px">Retail for this bill only. Missing rates use wholesale.</div>':''}
+ ${cart.length?`<div class="billstrip" style="margin-top:12px">${btn('cart',icon('cart')+'View Bill · '+cart.length+' · '+money(sum(cart)),'','primary full')}</div>`:''}
+ <div id="results"></div>`;
+ quickList();
+}
+function quickList(){
+ const q=norm(query),pins=db.items.filter(i=>i.pin),others=db.items.filter(i=>q?matches(i,q):!i.pin);
+ const add=i=>btn('addBill',icon('plus')+'Add to Bill',i.id,'addbill');
+ const tiles=pins.map(i=>`<article class="tile">${btn('sell',art(i)+'<span class="add">'+icon(i.shop>0?'plus':'box')+'</span><span class="desc"><span class="name">'+esc(i.name)+'</span>'+lotText(i)+'<span class="price">'+money(rate(i))+' <small>/ '+(i.metre?'m':'pc')+'</small></span>'+stockLine(i)+'</span>',i.id,'product','aria-label="'+esc('Sell '+lineName(i)+' '+priceText(i))+'"')}${i.shop>0?add(i):btn('restock',i.godown>0?'Move to Shop':'Add Stock',i.id,'addbill')}</article>`).join('');
+ const top=q?section('Search results',btn('clearSearch','Clear','','soft')):section(icon('pin')+'Pinned Items','<span class="tagline">'+(retail?'Retail':'Wholesale')+'</span>')+(tiles?'<div class="grid">'+tiles+'</div>':empty('No pinned items','Pin a fast seller to put it here.',btn('tab','Open Stock &amp; Godown',1,'primary full')));
+ const results=others.map(i=>`<article class="result stack"><div class="row compact">${art(i)}<div class="grow"><h3>${esc(i.name)}</h3>${lotText(i)}<div class="green"><b>${priceText(i)}</b></div>${stockLine(i)}</div></div>
+ ${i.shop>0?'<div class="stack"><div class="saleControls">'+step(i.id,1,i.name)+btn('sellQty',cart.length?'Add to Bill':i.pack>1&&!retail?'Sets / Pcs':'Sell '+money(rate(i)),i.id,'primary','id="sell-'+i.id+'"')+'</div>'+(!cart.length?btn('addBill','Add to Bill',i.id,'soft full'):'')+'</div>':btn('restock',i.godown>0?'Move to Shop':'Add Stock',i.id,'soft')}</article>`).join('');
+ const last=entry(lastSale);
+ const shareLast=last&&!cart.length?'<div class="billstrip" style="margin:12px 0">'+btn('shareBill',icon('share')+'Share Kachcha Bill on WhatsApp',last.id,'soft full')+'</div>':'';
+ $('results').innerHTML=top+shareLast+(!q&&others.length?section('More items'):'')+'<div class="list">'+(results||(q?empty('No matching items','Try a different name or lot.'):''))+'</div>';
+}
+function updatePrice(id){
+ const i=item(id),q=Number($('qty-'+id).value);
+ if(i&&!cart.length&&$('sell-'+id)&&!(i.pack>1&&!retail))$('sell-'+id).textContent=q>0&&q<=i.shop/100?'Sell '+money(amountFor(rate(i),Math.round(q*100))):'Sell';
+}
+function makeLine(i,n,sets,price,discount){
+ const q=n*(sets?i.pack:1),amount=amountFor(price,q)-discount;
+ requireOK(q>0&&validQty(q,i.metre)&&q<=i.shop,'Only '+qty(i.shop)+' '+unit(i)+' in Shop Stock.');
+ requireOK(amount>0,'The discount must be less than the line total.');
+ const l={item:i.id,name:i.name,lot:i.lot,pack:i.pack,metre:i.metre,sets,q,price,cost:i.cost,discount,amount};
+ checkLine(l,i);return l;
+}
+function verifyCart(lines){
+ requireOK(lines.length&&lines.length<=150,'Choose 1 to 150 lines.');
+ const used=new Map();
+ for(const l of lines){
+  const i=item(l.item);requireOK(i,'Item no longer available. Remove it from the bill.');
+  checkLine(l,i);used.set(i.id,(used.get(i.id)||0)+l.q);
+  requireOK(used.get(i.id)<=i.shop,lineName(i)+' has only '+qty(i.shop)+' '+unit(i)+' in Shop Stock.');
+ }
+}
+function startSale(i,n=100,add=false,review=false){
+ if(i.shop<=0)return restock(i);
+ if(cart.length||add||review||i.metre||(!retail&&i.pack>1)||mode==='Udhar')return lineDialog(i,n,{add:add||!!cart.length});
+ saveBill([makeLine(i,n,false,rate(i),0)],mode);
+}
+function people(){
+ const all=new Map();
+ for(const e of db.entries)if(e.kind==='bill'&&e.customer)all.set(customerKey(e),e);
+ return [...all.values()].reverse();
+}
+function paymentHTML(){
+ const list=people();
+ return `<div class="stack"><label>Payment<select id="method">${[...MODES,'Split'].map(m=>'<option value="'+m+'" '+(m===mode?'selected':'')+'>'+m+'</option>').join('')}</select></label>
+ <div id="split" class="grid" hidden>${numberField('cash','Cash (₹)','0',true)}${numberField('upi','UPI (₹)','0',true)}</div>
+ <div id="due" class="notice" hidden></div>
+ <div class="stack" id="party">
+ ${list.length?'<label>Saved party<select id="known"><option value="">New party</option>'+list.map((c,j)=>'<option value="'+j+'">'+esc(c.customer)+(c.phone?' · '+c.phone:'')+'</option>').join('')+'</select></label>':''}
+ ${field('customer','Party name','','text','maxlength="70" placeholder="Required for Udhar"')}${field('phone','Phone (optional)','','tel','maxlength="20" placeholder="10-digit mobile"')}</div></div>`;
+}
+function splitValues(total,m){
+ const cash=m==='Cash'?total:m==='Split'?readNum('cash','cash amount',true):0;
+ const upi=m==='UPI'?total:m==='Split'?readNum('upi','UPI amount',true):0;
+ requireOK(cash+upi<=total,'Cash and UPI exceed the bill total.');
+ return {cash,upi,left:total-cash-upi};
+}
+function bindPayment(getTotal,showParty=false){
+ const list=people();
+ if($('known'))$('known').onchange=()=>{
+  const c=list[$('known').value];$('customer').value=c?.customer||'';$('phone').value=c?.phone||'';
+  $('customer').readOnly=$('phone').readOnly=!!c;
+ };
+ function update(){
+  const m=$('method').value;
+  $('split').hidden=m!=='Split';$('due').hidden=!['Udhar','Split'].includes(m);$('party').hidden=!showParty&&$('due').hidden;
+  if(!$('due').hidden)try{$('due').textContent='Udhar: '+money(splitValues(getTotal(),m).left)}catch(e){$('due').textContent=e.message}
+ }
+ $('method').value=mode;$('method').onchange=$('cash').oninput=$('upi').oninput=update;update();return update;
+}
+function lineDialog(i,n=100,opt={}){
+ const editIndex=opt.edit,prior=cart[editIndex],adding=!!opt.add,spoken=opt.heard||'',options=opt.options||[];
+ let sets=prior?prior.sets:(opt.sets??(!retail&&i.pack>1));
+ const label=adding?(prior?'Update bill item':'Add to Bill'):'Confirm sale';
+ const chooser=spoken?`<div class="notice">Heard “${esc(spoken)}”</div><label>Check item<select id="matched">${options.map(x=>'<option value="'+x.id+'">'+esc(lineName(x))+'</option>').join('')}</select></label>`:'';
+ modal(label,chooser+`<div id="info" class="row compact"></div><div class="chipGroup" id="unitOptions"></div>
+ <b id="qtyLabel">Quantity</b>${step('line',qty(n),i.name)}
+ <div class="grid">${numberField('rate','Final Rate (₹)',decimal(prior?.price??rate(i)),true)}${numberField('discount','Discount (₹)',decimal(prior?.discount||0),true)}</div>
+ <div class="spread"><span id="converted"></span><strong id="subtotal" class="money green"></strong></div>
+ ${adding?'':paymentHTML()}`,label,()=>{
+  const l=readLine();
+  if(adding){
+   const next=cart.slice();if(prior)next[editIndex]=l;else next.push(l);
+   verifyCart(next);cart=next;closeModal();quick();if(prior)checkout();else notify('Added '+lineName(l)+' · '+money(l.amount));
+  }else saveBill([l],$('method').value,true);
+ });
+ function readLine(){
+  return makeLine(i,readQty('qty-line',i.metre),sets,readNum('rate','final rate',true,false),readNum('discount','discount',true));
+ }
+ function choices(){
+  $('info').innerHTML=art(i)+'<div class="grow"><h3>'+esc(lineName(i))+'</h3><b class="green">'+(retail&&i.retail?'Retail':'Wholesale')+' · '+priceText(i)+'</b>'+stockLine(i)+'</div>';
+  $('unitOptions').hidden=i.pack===1;
+  $('unitOptions').innerHTML=i.pack>1?[true,false].map(s=>btn('unit',s?'Sets of '+i.pack:'Pieces',s?'set':'pc','','aria-pressed="'+(sets===s)+'"')).join(''):'';
+  $('qtyLabel').textContent=i.metre?'Metres':sets?'Number of sets':'Pieces';
+ }
+ choices();
+ const updatePay=adding?()=>{}:bindPayment(()=>readLine().amount);
+ function update(){
+  try{const l=readLine();$('converted').textContent=qty(l.q)+' '+unit(l)+' × '+money(l.price);$('subtotal').textContent=money(l.amount)}
+  catch(e){$('converted').textContent=e.message;$('subtotal').textContent=''}
+  updatePay();
+ }
+ $('qty-line').oninput=$('rate').oninput=$('discount').oninput=update;
+ $('unitOptions').onclick=e=>{const b=e.target.closest('button');if(b){sets=b.dataset.id==='set';choices();update()}};
+ if(spoken)$('matched').onchange=()=>{i=item($('matched').value);sets=!retail&&i.pack>1;$('rate').value=decimal(rate(i));$('discount').value='0';choices();update()};
+ update();
+}
+function lineHTML(l){
+ return `<div><b>${esc(lineName(l))}</b><div class="muted">${lineQty(l)} · ${money(l.price)}/${l.metre?'m':'pc'}${l.discount?' − '+money(l.discount):''}</div><strong>${money(l.amount)}</strong></div>`;
+}
+function checkout(){
+ if(!cart.length)return closeModal();
+ modal((retail?'Retail':'Wholesale')+' Bill',cart.map((l,j)=>`<div class="lineitem">${lineHTML(l)}<div class="grid">${btn('lineEdit','Edit rate / qty',j,'soft')}${btn('lineDelete','Remove',j,'danger')}</div></div>`).join('')+
+ '<div class="spread"><b>Bill Total</b><strong class="big green">'+money(sum(cart))+'</strong></div>'+paymentHTML()+btn('close','Add more items','','full'),'Save Bill · '+money(sum(cart)),()=>saveBill(cart,$('method').value,true));
+ bindPayment(()=>sum(cart),true);
+}
+function saveBill(lines,m,withForm=false){
+ verifyCart(lines);const amount=sum(lines),{cash,upi,left}=splitValues(amount,m);
+ let customer='',phone='';
+ if(withForm&&!$('party').hidden){
+  customer=$('customer').value.trim().replace(/\s+/g,' ');phone=$('phone').value.trim().replace(/[ ()+-]/g,'');
+  requireOK(/^(?:\d{10,15})?$/.test(phone),'Check the phone number or leave it blank.');
+  if(phone.length===10)phone='91'+phone;
+  if(left&&!phone&&customer&&people().some(c=>norm(c.customer)===norm(customer)&&c.phone)&&!people().some(c=>norm(c.customer)===norm(customer)&&!c.phone))throw Error('Select the saved party or enter their phone number.');
+ }
+ requireOK(!left||customer,'Enter a party name for Udhar.');
+ const r=eventOf('bill',{retail,lines,amount,cash,upi,customer,phone});
+ return commit(r,()=>{
+  retail=false;cart=[];lastSale=r.id;query='';complete(r);addUndo(r.id,'Sold '+(lines.length===1?lines[0].name:lines.length+' items')+' · '+money(amount));
+ });
+}
+function shareBill(b){
+ const parts=['*Kachcha Bill · '+profile.code+'*',stamp(b.at)+' · '+clock(b.at)+' · '+(b.retail?'Retail':'Wholesale'),'Bill '+b.id.slice(-7).toUpperCase()+(b.customer?' · '+b.customer:''),''];
+ b.lines.forEach((l,j)=>{
+  parts.push((j+1)+'. '+l.name+(l.lot?' | Lot '+l.lot:''),lineQty(l)+' @ '+money(l.price)+'/'+(l.metre?'m':'pc')+(l.discount?' − '+money(l.discount):'')+' = '+money(l.amount));
+  if(b.back[j])parts.push('Returned: '+qty(b.back[j])+' '+unit(l));
+ });
+ parts.push('','Total: '+money(b.amount));
+ if(b.returned)parts.push('Returns: −'+money(b.returned),'Net total: '+money(b.amount-b.returned));
+ parts.push('Paid: '+money(b.amount-b.returned-b.left),'Balance: '+money(b.left),'Thank you!');
+ share(parts.join('\n'),b.phone);
+}
+
+
+
+function stock(){
+ $('main').innerHTML=`<div class="spread heading"><h1>Stock &amp; Godown</h1>${btn('new',icon('plus')+'Add Item','','primary')}</div>
+ ${search('Search item, lot or location')}
+ <div class="filters">${['All Items',icon('alert')+'Low Stock',icon('star')+'Pinned'].map((s,j)=>btn('filter',s,j,'','aria-pressed="'+(filter===j)+'"')).join('')}</div><div id="results"></div>`;stockList();
+}
+function stockList(){
+ const q=norm(query),list=db.items.filter(i=>(!filter||(filter===1?low(i):i.pin))&&(matches(i,q)||norm(i.location).includes(q)));
+ $('results').innerHTML=(filter===1?'<div class="stack"><p class="muted">Shop + Godown at or below the alert limit.</p>'+(db.items.some(low)?btn('reorder',icon('share')+'Share Reorder List on WhatsApp','','primary full'):'')+'<div></div></div>':'')+
+ (list.length?'<div class="list multi">'+list.map(i=>`<article class="panel stack">
+ <div class="row compact">${art(i)}<div class="grow"><h3>${esc(i.name)}</h3>${lotText(i)}</div></div>
+ <div><b class="green">Wholesale ${money(i.price)}</b> · Retail ${i.retail?money(i.retail):'—'} · Cost ${money(i.cost)} / ${i.metre?'m':'pc'}</div>
+ <div class="counts grid"><div>Shop ${unit(i)}<strong class="${i.shop<=i.limit?'warn':''}">${qty(i.shop)}</strong></div><div>Godown ${unit(i)}<strong>${qty(i.godown)}</strong></div></div>
+ <div class="tag">${icon('location')}${esc(i.location)||'Location not set'}</div>
+ <div class="spread"><span class="muted">Alert at ${qty(i.limit)} ${unit(i)}</span>${low(i)?'<b class="warn row">'+icon('alert')+'Low stock</b>':i.shop<=0?'<b class="red">Shop empty</b>':''}</div>
+ <div class="actions">${btn('move','Move to Shop',i.id,'primary',i.godown>0?'':'disabled')}${btn('pin',i.pin?'Unpin':'Pin',i.id,i.pin?'soft':'')}${btn('edit','Edit / Add Stock',i.id)}</div></article>`).join('')+'</div>':empty(q?'Nothing found':filter===1?'Stock looks good':filter===2?'No pinned items':'No items yet',q?'Try a different design or rack.':'',!db.items.length?btn('new','Add New Item','','primary full'):'')); 
+}
+function stockChange(i,shop,godown,patch,action){
+ const r=eventOf('stock',{item:i.id,shop,godown,patch,action});
+ return commit(r,()=>{if(action==='Added'){query='';filter=0}complete(r,action+' · '+item(i.id).name)});
+}
+function restock(i){if(i.godown>0)move(i);else edit(i)}
+function move(i){
+ modal('Move to Shop',`<h3>${esc(lineName(i))}</h3><div class="tag">${icon('location')}${esc(i.location)||'Location not set'}</div><p>Shop: ${qty(i.shop)} · Godown: ${qty(i.godown)} ${unit(i)}</p><b>Quantity to move</b>${step('move',1,i.name)}`,'Move to Shop',()=>{
+  const n=readQty('qty-move',i.metre);
+  requireOK(item(i.id)&&n<=item(i.id).godown,'Check remaining Godown Stock.');
+  stockChange(i,n,-n,{},'Moved to Shop');
+ });
+}
+function edit(existing){
+ const i=existing||{id:uid(),name:'',lot:'',photo:'',shop:0,godown:0,limit:500,location:'',pin:false,sample:false,metre:false,pack:1};
+ let photo=i.photo,busy=false;
+ modal(existing?'Edit / Add Stock':'Add New Item',`<b>Item Photo</b>
+ <div id="preview"></div><div class="red" id="needPhoto">A photo is required before saving.</div>
+ <div class="grid">${btn('camera','Take Photo','','primary')}${btn('gallery','Choose from Gallery','','soft')}</div>
+ <input hidden type="file" id="take" accept="image/*" capture="environment"><input hidden type="file" id="pick" accept="image/*">
+ ${field('name','Item name',i.name,'text','maxlength="80" placeholder="Cotton Kurti Set"')}
+ ${field('lot','Design / Lot No.',i.lot,'text','maxlength="60" placeholder="KT-104"')}
+ <div class="grid"><label>Stock unit<select id="measure" ${existing?'disabled':''}><option value="pcs">Pieces</option><option value="m">Metres</option></select></label>
+ ${numberField('pack','Pieces per Set',i.pack)}</div>
+ <p class="muted" id="rateHint"></p>
+ ${numberField('price','Wholesale Rate (₹)',existing?decimal(i.price):'',true)}
+ ${numberField('retailPrice','Retail Rate (₹) · Optional',i.retail?decimal(i.retail):'',true)}
+ ${numberField('cost','Cost Price (₹)',existing?decimal(i.cost):'',true)}
+ ${existing?'<p class="muted">Correct the totals, or enter newly received stock in the Add fields.</p>':''}
+ <div class="grid">${numberField('shop','Shop Qty',qty(i.shop),true)}${numberField('godown','Godown Qty',qty(i.godown),true)}</div>
+ ${existing?'<div class="grid">'+numberField('extraShop','Add to Shop',0,true)+numberField('extraGodown','Add to Godown',0,true)+'</div>':''}
+ ${field('location','Godown location',i.location,'text','maxlength="120" placeholder="Godown 2 – Rack B – Top Shelf"')}
+ ${numberField('limit','Low-stock alert limit (Shop + Godown)',qty(i.limit),true)}
+ <label class="check"><input type="checkbox" id="pin" ${i.pin?'checked':''}>Pin to Quick Sell</label>
+ ${i.sample?'<label class="check notice"><input type="checkbox" id="keep">Keep this item when clearing sample data</label>':''}`,'Save Item',()=>{
+  requireOK(!busy,'Wait for the photo to finish resizing.');
+  requireOK(existing||photo,'Take a photo or choose one from your gallery.');
+  const name=$('name').value.trim(),lot=$('lot').value.trim(),metre=$('measure').value==='m';
+  requireOK(name,'Enter an item name.');
+  requireOK(!db.items.some(x=>x.id!==i.id&&norm(x.name)===norm(name)&&norm(x.lot)===norm(lot)),'That design exists. Edit its stock or change the lot number.');
+  const pack=metre?1:readNum('pack','pieces per set',false,false);
+  requireOK(pack<=9999,'Maximum 9,999 pieces per set.');
+  const shop=readQty('shop',metre,true)+(existing?readQty('extraShop',metre,true):0);
+  const godown=readQty('godown',metre,true)+(existing?readQty('extraGodown',metre,true):0);
+  requireOK(shop<=QMAX&&godown<=QMAX,'Quantity too large.');
+  const data={name,lot,metre,pack,photo,price:readNum('price','wholesale rate',true,false),retail:$('retailPrice').value.trim()?readNum('retailPrice','retail rate',true,false):0,cost:readNum('cost','cost price',true),location:$('location').value.trim(),limit:readQty('limit',metre,true),pin:$('pin').checked,sample:i.sample&&!$('keep').checked};
+  const patch=Object.fromEntries(Object.entries(data).filter(([k,v])=>!existing||i[k]!==v));
+  if(existing){
+   const now=item(i.id);
+   requireOK(now&&Object.keys(patch).every(k=>now[k]===i[k]),'Another phone edited this item. Reopen it and check the changes.');
+   requireOK((now.shop===i.shop||readQty('shop',metre,true)===i.shop)&&(now.godown===i.godown||readQty('godown',metre,true)===i.godown),'Stock changed while editing. Reopen and check the totals.');
+  }
+  stockChange(i,shop-i.shop,godown-i.godown,patch,existing?'Updated':'Added');
+ });
+ $('measure').value=i.metre?'m':'pcs';
+ $('measure').onchange=()=>{
+  const m=$('measure').value==='m';$('pack').disabled=m;if(m)$('pack').value='1';
+  $('rateHint').textContent=m?'Enter rates per metre. Enter quantities like 2.5 m.':'Enter rates per piece and count all stock in pieces.';
+ };$('measure').onchange();
+ const preview=()=>{$('preview').innerHTML=photo?art({photo}):'';$('needPhoto').hidden=!!(existing||photo)};
+ preview();
+ for(const input of [$('take'),$('pick')])input.onchange=async()=>{
+  const f=input.files[0];if(!f||busy)return;
+  busy=true;$('confirm').disabled=true;$('preview').textContent='Resizing photo…';$('formError').textContent='';
+  try{photo=await photoData(f)}catch(err){if(input.isConnected)fail(err.message)}
+  finally{if(input.isConnected){input.value='';busy=false;$('confirm').disabled=false;preview()}}
+ };
+}
+function reorder(){
+ const lines=db.items.filter(low).map((i,k)=>(k+1)+'. '+lineName(i)+' — '+qty(i.shop+i.godown)+' '+unit(i)+' left (Shop '+qty(i.shop)+', Godown '+qty(i.godown)+'). Alert at '+qty(i.limit)+'.');
+ share(['*Reorder list* · '+stamp(Date.now()),...lines,'Please confirm availability and prices.'].join('\n'));
+}
+
+
+function pay(g){
+ modal('Mark Paid','<h3>'+esc(g.customer)+'</h3><div class="spread">Pending Udhar <b class="money">'+money(g.total)+'</b></div>'+
+ numberField('paid','Amount received (₹)',decimal(g.total),true)+'<p class="muted">For a partial payment, enter the amount received.</p><label>Paid by<select id="paidBy"><option>Cash</option><option>UPI</option></select></label>','Save Payment',()=>{
+  const n=readNum('paid','amount received',true,false);requireOK(n<=g.total,'Amount is more than the pending Udhar.');
+  receive(g,n,$('paidBy').value);
+ });
+}
+function receive(g,n,method){
+  let left=n;const parts=[];
+  for(const p of g.parts){if(!left)break;const amount=Math.min(left,p.amount);parts.push({sale:p.sale,amount});left-=amount}
+
+  const e=eventOf('payment',{amount:n,mode:method,customer:g.customer,phone:g.phone,parts});
+  return commit(e,()=>{complete(e);addUndo(e.id,'Received '+money(n)+' from '+g.customer)});
+}
+function reminder(g){
+ const amount=money(g.total);
+ share('Namaste '+g.customer+' ji, a gentle reminder that your pending Udhar is '+amount+'. Please pay when convenient. Thank you!\n\nनमस्ते '+g.customer+' जी, आपका '+amount+' उधार बाकी है। कृपया सुविधा अनुसार भुगतान कर दें। धन्यवाद!',g.phone);
+}
+function returnDialog(b){
+ const choices=b.lines.map((l,j)=>l.q>b.back[j]?'<option value="'+j+'">'+esc(lineName(l))+'</option>':'').join('');
+ requireOK(choices,'Everything on this bill has already been returned.');
+ const rev=revision;
+ modal('Return Pieces',`<label>Original bill · ${stamp(b.at)}<select id="returnedLine">${choices}</select></label>
+ <div id="returnInfo"></div><div id="returnUnits" class="chipGroup"></div>
+ ${step('back',1,'Return')}<div class="notice" id="refund"></div>
+ <p class="muted">Stock returns to the shop. For an exchange, sell the replacement on a new bill.</p>`,'Confirm Return',()=>{
+  requireOK(rev===revision,'The shop changed. Reopen the bill to check the refund.');
+  const {index,q,refund,credit}=calc();
+  const r=eventOf('return',{sale:b.id,index,q,refund,credit});
+  commit(r,()=>{complete(r);addUndo(r.id,'Returned '+qty(q)+' '+unit(b.lines[index])+' · '+money(credit+refund))});
+ });
+ let sets=false;
+ function calc(){
+  const index=Number($('returnedLine').value),l=b.lines[index],q=readQty('qty-back',l.metre)*(sets?l.pack:1);
+  return {index,q,...returnValues(b,index,q)};
+ }
+ function update(){
+  const index=Number($('returnedLine').value),l=b.lines[index],left=l.q-b.back[index];
+  $('returnInfo').textContent='Available to return: '+qty(left)+' '+unit(l)+' · '+money(l.price)+' per '+(l.metre?'metre':'piece');
+  $('returnUnits').hidden=l.pack===1;
+  $('returnUnits').innerHTML=l.pack>1?[false,true].map(s=>btn('backUnit',s?'Sets of '+l.pack:'Pieces',s?'set':'pc','','aria-pressed="'+(s===sets)+'"')).join(''):'';
+  try{const v=calc();$('refund').textContent='Shop +'+qty(v.q)+' '+unit(l)+' · Reduce Udhar by '+money(v.credit)+' · Cash refund '+money(v.refund)}
+  catch(e){$('refund').textContent=e.message}
+ }
+ $('returnUnits').onclick=e=>{const t=e.target.closest('button');if(t){sets=t.dataset.id==='set';update()}};
+ $('returnedLine').onchange=()=>{sets=false;$('qty-back').value=1;update()};
+ $('qty-back').oninput=update;update();
+}
+function undoEntry(e,instant=false){
+ requireOK(e,'Already reversed.');
+ if(db.linked.has(e.id)){
+  const related=db.entries.filter(x=>x.sale===e.id||x.parts?.some(p=>p.sale===e.id)).reverse();
+  return modal('Undo linked changes first','<p>Reverse the related payments or returns before undoing this bill.</p>'+related.map(x=>btn('revert',(x.kind==='return'?'Return ':'Payment ')+money(x.amount)+' · '+stamp(x.at),x.id,'soft full')).join(''));
+ }
+ const proceed=()=>{
+  requireOK(entry(e.id),'Already reversed.');
+  requireOK(!db.linked.has(e.id),'Undo the linked changes first.');
+  const r=eventOf('void',{target:e.id});
+  commit(r,()=>complete(r,'Entry reversed.'));
+ };
+ if(instant)return proceed();
+ modal('Undo this entry?',entryHTML(e,false)+'<p>Reverse its money and stock changes on all connected phones?</p>','Undo entry',proceed);
+}
+function timeBy(e){return '<span class="muted">'+stamp(e.at)+' · '+clock(e.at)+' · By: '+esc(e.by)+'</span>'}
+function entryHTML(e,controls=true){
+ const bill=e.kind==='bill',back=e.kind==='return';
+ const title=bill?(e.retail?'Retail':'Wholesale')+' · #'+e.id.slice(-6).toUpperCase():back?'Return · '+esc(lineName(e)):e.kind==='payment'?'Udhar paid · '+e.mode:'Unlogged Rush-Hour Sales';
+ const details=bill?e.lines.map((l,j)=>'<div class="lineitem">'+lineHTML(l)+(e.back[j]?'<b class="warn">Returned '+qty(e.back[j])+' '+unit(l)+'</b>':'')+'</div>').join('')+
+ '<div>Cash '+money(e.cash)+' · UPI '+money(e.upi)+' · Udhar '+money(e.initial)+'</div>'+(e.returned||e.initial?'<b>Net '+money(e.amount-e.returned)+' · Balance '+money(e.left)+'</b>':''):
+ back?'<b>+'+qty(e.q)+' '+unit(e)+' · Udhar −'+money(e.credit)+' · Cash refund '+money(e.refund)+'</b>':'';
+ return `<div class="entry"><div class="spread"><b>${title}</b><strong class="money ${back?'warn':'green'}">${back?'−':''}${money(e.amount)}</strong></div>${timeBy(e)}${e.customer?'<b>'+esc(e.customer)+'</b>':''}${details}
+ ${controls?'<div class="billrow">'+(bill&&e.lines.some((l,j)=>e.back[j]<l.q)?btn('return','Return Pieces',e.id,'soft'):'')+btn('revert',icon('undo')+'Undo',e.id,'danger')+'</div>'+(bill?btn('shareBill',icon('share')+'Share Kachcha Bill on WhatsApp',e.id,'full'):''):''}</div>`;
+}
+const periods=['Today','Yesterday','Last 7 Days','This Month'];
+let otherDate='';
+function inPeriod(e){
+ const d=new Date(today+'T12:00:00');
+ if(period===4)return e.day===otherDate;
+ if(period===3)return e.day.slice(0,7)===today.slice(0,7)&&e.day<=today;
+ d.setDate(d.getDate()-(period===1?1:period===2?6:0));
+ return period===2?e.day>=day(d)&&e.day<=today:e.day===day(d);
+}
+function totals(list){
+ const sales=list.filter(e=>e.kind==='bill'||e.kind==='rush'),backs=list.filter(e=>e.kind==='return'),payments=list.filter(e=>e.kind==='payment');
+ return {sales,backs,payments,total:sum(sales)-sum(backs),cash:sum(sales,x=>x.cash)-sum(backs,x=>x.refund),upi:sum(sales,x=>x.upi),udhar:sum(sales,x=>x.initial)-sum(backs,x=>x.credit),profit:sum(sales,x=>x.profit)+sum(backs,x=>x.profit),received:sum(payments.filter(x=>x.mode==='Cash'))};
+}
+function cashToday(){return totals(db.entries.filter(e=>e.day===today)).cash}
+function tallyResult(){
+ if(!tally||tally.day!==today||tally.expected!==cashToday())return '';
+ const diff=tally.actual-tally.expected;
+ return !diff?'<b class="green row">'+icon('check')+'Cash matches.</b>':diff<0?'<div class="notice red"><b>Cash short by '+money(-diff)+'</b><p>Check change, refunds and payment types.</p></div>':
+ '<div class="notice"><b>Extra cash: '+money(diff)+'</b><p>Log only cash from missed sales. Stock and profit stay unchanged.</p></div>'+btn('rush','Log '+money(diff)+' as Unlogged Rush-Hour Sales','','primary full');
+}
+function conflictHTML(x){
+ const b=entry(x.sale),l=b?.lines?.[x.index];
+ return '<div class="panel stack"><b class="red">'+esc(x.msg)+'</b>'+timeBy(x)+'<p>'+esc(x.customer||b?.customer||'')+' · '+(x.kind==='payment'?money(x.amount)+' '+x.mode:qty(x.q)+' '+(l?esc(lineName(l)):'returned')+' · '+money(x.credit+x.refund))+'</p><p>This was not counted. Verify with the other phone before re-entering a valid change.</p>'+btn('dismiss','Discard duplicate',x.id,'danger')+'</div>';
+}
+function stockHTML(x){
+ const delta=n=>(n>0?'+':'')+qty(n);
+ return '<div class="entry"><b>'+esc(lineName(x))+' · '+esc(x.action)+'</b>'+timeBy(x)+'<div>Shop '+delta(x.shop)+' · Godown '+delta(x.godown)+' '+unit(x)+'</div></div>';
+}
+function report(){
+ const list=db.entries.filter(inPeriod).sort((a,b)=>b.at-a.at||ordered(b,a)),hist=list.filter(x=>x.kind!=='payment');
+ const t=totals(list),groups=balances(),changes=db.stock.filter(inPeriod).reverse(),voids=records.filter(e=>e.kind==='void'&&inPeriod(e)).reverse();
+ const card=(title,n,cls='')=>'<div class="panel '+cls+'"><div>'+title+'</div><div class="big">'+money(n)+'</div></div>';
+ $('main').innerHTML=`<div class="report">
+ <div class="spread heading"><h1>Daily Report</h1><b class="muted">${esc(profile.name)}</b></div>
+ <div class="chipGroup">${periods.map((s,j)=>btn('period',s,j,'','aria-pressed="'+(period===j)+'"')).join('')}</div>
+ <details ${period===4?'open':''}><summary>${period===4?esc(otherDate):'Find an older bill'}</summary>${field('other','Sale date',otherDate||today,'date','max="'+today+'"')}</details>
+ ${db.issues.length?section('Check with the other phone')+db.issues.map(conflictHTML).join(''):''}
+ <div class="summary">${card('Total Sales',t.total,'total')}${card('Cash',t.cash)}${card('UPI',t.upi)}${card('Udhar Given',t.udhar,'warn')}${card('Estimated Profit',t.profit,t.profit<0?'red':'green')}</div>
+ ${t.backs.length?'<p class="muted">After returns of '+money(sum(t.backs))+' in this period.</p>':''}
+ ${t.sales.some(e=>e.kind==='rush')?'<p class="muted">Profit excludes unlogged sales with unknown costs.</p>':''}
+ ${period===0?section('Cash Tally')+`<div class="panel stack">
+ <div><b>Expected Cash in Drawer</b><div class="big green">${money(t.cash)}</div></div>
+ <p class="muted">Only today’s cash sales less cash refunds. Set aside opening change${t.received?' and '+money(t.received)+' from Udhar payments':''}.</p>
+ <div class="row" style="align-items:end"><div class="grow">${numberField('counted','Actual Cash Counted (₹)',tally?decimal(tally.actual):'',true)}</div>${btn('tally','Tally Now','','primary')}</div>
+ <div id="difference" role="status" class="stack" ${tally?'':'hidden'}>${tallyResult()}</div></div>`:''}
+ ${section('Pending Udhar now','<span class="money warn">'+money(sum(groups,g=>g.total))+'</span>')}
+ <div class="list multi">${groups.map(g=>`<article class="panel stack"><div class="spread"><h3>${esc(g.customer)}</h3><b class="money">${money(g.total)}</b></div><div class="muted">${g.phone?'+'+g.phone+' · ':''}Since ${stamp(g.first)}</div>
+ ${btn('paidFull',icon('check')+'Mark Paid · Cash '+money(g.total),g.id,'primary full')}
+ <div class="grid">${btn('pay','Partial / UPI',g.id)}${btn('remind','WhatsApp Reminder',g.id,'soft')}</div></article>`).join('')||empty('No pending Udhar')}</div>
+ ${t.payments.length?section('Udhar Payments')+'<div class="panel stack"><b>Money In · Cash '+money(t.received)+' · UPI '+money(sum(t.payments)-t.received)+'</b><div class="history">'+t.payments.map(e=>entryHTML(e)).join('')+'</div></div>':''}
+ ${section('Sales History','<span class="badge">'+hist.length+'</span>')}
+ <div class="panel history">${hist.length?hist.map(e=>entryHTML(e)).join(''):'<div class="muted">No bills in this period.</div>'}</div>
+ ${section('Stock Changes')}
+ <div class="panel history">${changes.map(stockHTML).join('')||'No stock edits in this period.'}</div>
+ ${voids.length?'<details><summary>Reversed entries ('+voids.length+')</summary><div class="panel history">'+voids.map(v=>{const r=records.find(x=>x.id===v.target);return '<div class="entry"><b>Reversed '+esc(r.kind)+' · '+money(r.amount??(r.credit+r.refund))+'</b>'+timeBy(v)+'</div>'}).join('')+'</div></details>':''}
+ ${section('Backup &amp; Restore')}
+ <div class="panel stack"><p>Download a private copy before switching phones, restoring or clearing data.</p>
+ ${btn('backup',icon('download')+'Download Backup (.json)','','primary full')}
+ ${btn('restore',icon('upload')+'Restore Backup','','full')}
+ <input id="restoreFile" type="file" accept=".json,application/json,text/plain" hidden>
+ <details><summary>Can’t open a file?</summary><div class="stack"><textarea id="paste" aria-label="Paste backup" rows="4" placeholder="Paste backup JSON here"></textarea>${btn('paste','Review pasted backup')}</div></details>
+ ${db.items.some(i=>i.sample)?btn('samples','Clear Sample Data','','danger full'):''}</div></div>`;
+ $('restoreFile').onchange=loadFile;
+ $('other').onchange=()=>{if($('other').value){otherDate=$('other').value;period=4;report()}};
+}
+function backup(){
+ const saved=JSON.stringify({version:3,records});
+
+ const fileName='My-Shop-'+day()+'-'+Date.now()+'.json';
+ const blob=new Blob([saved],{type:'application/json'}),url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download=fileName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+ modal('Save your backup','<p>Check Downloads for <b>'+fileName+'</b>. Keep this file private. It includes customer and sales details.</p><div id="shareFile"></div><details><summary>No download? Copy the backup</summary><div class="stack"><textarea id="backupText" readonly aria-label="Backup JSON" rows="4"></textarea>'+btn('copy','Copy backup','backupText','soft full')+'<p class="muted">Save this text in a private file ending in .json.</p></div></details>','Done',closeModal);
+ $('backupText').value=saved;
+ if(navigator.canShare&&window.File){
+  const file=new File([blob],fileName,{type:'application/json'});
+  if(navigator.canShare({files:[file]})){
+   $('shareFile').innerHTML='<button type="button" class="soft full">Save or share file</button>';
+   $('shareFile').firstChild.onclick=async()=>{try{await navigator.share({files:[file]})}catch{}};
+  }
+ }
+}
+function loadFile(){
+ const f=this.files[0];this.value='';if(!f)return;
+ if(f.size>32*1024*1024)return fail('File too large. Choose a My Shop JSON backup.');
+ const reader=new FileReader();reader.onload=()=>reviewBackup(reader.result);reader.onerror=()=>fail('Could not read this backup.');reader.readAsText(f);
+}
+
+function reviewBackup(raw){
+ try{
+  const data=JSON.parse(raw.replace(/^\uFEFF/,''));
+  requireOK(data.version===1||data.version===3&&Array.isArray(data.records));
+  const rows=(data.version===1?legacy(data):data.records).sort(ordered),check=replay(rows);
+  const rev=revision;
+  modal('Restore this backup?',`<b>${check.items.length} items · ${check.entries.filter(activeBill).length} bills · ${check.issues.length} conflicts</b>
+  <div class="notice">This replaces all shop data${profile.owner?' on every connected phone. First sync both phones and pause sales':' on this phone'}. Download the current backup first.</div>`,'Replace and Restore',async()=>{
+   if(writing)return;
+   writing=true;$('confirm').disabled=true;
+   try{
+    requireOK(revision===rev,'The shop has changed. Review the backup again.');
+    let book=uid();
+    if(profile.owner){
+     requireOK(online()&&serverReady&&root&&!pending.size&&!pushing&&!profile.frozen,'Wait for sync on both phones before restoring the shared shop.');
+     const ref=root;stopNetwork();
+     book=await publish(ref,rows,profile.book,profile.name);
+    }
+    await install({...profile,book},rows);closeModal();go(2);notify('Backup restored.');
+   }catch(e){fail(explain(e))}
+   finally{writing=false;if($('confirm'))$('confirm').disabled=false;if(profile.owner)reconnect()}
+  });
+ }catch{fail('Invalid or damaged My Shop backup. No records changed.')}
+}
+function clearSamples(){
+ const ids=db.items.filter(i=>i.sample).map(i=>i.id);
+ if(cart.some(l=>ids.includes(l.item)))return fail('Finish or remove the sample items in your bill first.');
+ const mixed=db.entries.some(e=>e.kind==='bill'&&e.lines.some(l=>ids.includes(l.item))&&e.lines.some(l=>!ids.includes(l.item)));
+ if(mixed)return fail('A bill mixes sample and real items. Edit those samples and choose Keep before clearing.');
+ modal('Clear Sample Data?','<p>Remove '+ids.length+' samples and their test sales, returns and Udhar from the active shop? Mixed payments keep their real portion. Unlogged cash stays.</p><b class="warn">This applies to all connected phones.</b>','Remove Sample Data',()=>{
+  const r=eventOf('clear',{ids});commit(r,()=>{resetUndo();complete(r,'Sample items cleared.')});
+ });
+}
+
+
+const aliases={'साड़ी':'saree','साडी':'saree','साड़ी़':'saree','साड़ी':'saree','सारी':'saree','कुर्ती':'kurti','कुर्तियां':'kurti','सूट':'suit','सेट':'set','थान':'thaan','मीटर':'meter','बंडल':'bundle','बण्डल':'bundle','दुपट्टा':'dupatta','कॉटन':'cotton','बनारसी':'banarasi','पीस':'piece','कपड़ा':'cloth',sari:'saree',saris:'saree',sarees:'saree',kurtis:'kurti',kurtee:'kurti',suits:'suit',sets:'set',bundles:'bundle',than:'thaan',meters:'meter',metres:'meter',metre:'meter',m:'meter',pcs:'piece',pieces:'piece'};
+const nums={};
+['zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty','शून्य एक दो तीन चार पांच छह सात आठ नौ दस ग्यारह बारह तेरह चौदह पंद्रह सोलह सत्रह अठारह उन्नीस बीस','zero ek do teen chaar paanch chhe saat aath nau das'].forEach(s=>s.split(' ').forEach((x,i)=>nums[x]=i));
+Object.assign(nums,{'पाँच':5,'छह':6,'छः':6,'छहों':6,'पचास':50,'सौ':100,thirty:30,forty:40,fifty:50,hundred:100});
+const clean=s=>norm(s.replace(/[०-९]/g,x=>String(x.charCodeAt(0)-2406)).replace(/[!?।,;:]/g,' ').replace(/\.$/,''));
+const translate=s=>clean(s).split(' ').map(w=>typeof aliases[w]==='string'?aliases[w]:w).join(' ');
+function matches(i,q){return norm(lineName(i)).includes(q)||translate(lineName(i)).includes(translate(q))}
+function distance(a,b){
+ let row=Array.from({length:b.length+1},(_,k)=>k);
+ for(let j=0;j<a.length;j++){
+  const next=[j+1];
+  for(let k=0;k<b.length;k++)next.push(Math.min(row[k+1]+1,next[k]+1,row[k]+(a[j]===b[k]?0:1)));
+  row=next;
+ }
+ return row[b.length];
+}
+function parseSale(s){
+ let words=translate(s).split(' ').filter(w=>!['sold','sell','please','of','बेचा','बेचे','बेचो','बेची','बिके','का','की','को'].includes(w));
+ const ix=words.findIndex(w=>/^\d+(?:\.\d{1,2})?$/.test(w)||Number.isInteger(nums[w]));
+ let n=1;
+ if(ix>=0){const word=words.splice(ix,1)[0];n=nums[word]??Number(word);if(n>=20&&n%10===0&&nums[words[ix]]>0&&nums[words[ix]]<10)n+=nums[words.splice(ix,1)[0]]}
+ const q=Math.round(100*n),metre=words.includes('meter'),set=words.some(w=>['set','bundle'].includes(w)),pcs=words.includes('piece');
+ const stripped=words.filter(w=>!['set','bundle','meter','piece'].includes(w)).join(' ');
+ const phrase=stripped||words.join(' ');
+ requireOK(phrase&&positive(q,QMAX)&&!words.some(w=>/^-\d|^\d+\./.test(w)),'Say a quantity and an item like “2 kurti sets”.');
+ function score(i){
+  if(metre&&!i.metre)return 2;
+  const name=translate(lineName(i));
+  if(name.includes(phrase))return .04+(name.length-phrase.length)*.001;
+  if(phrase==='meter'&&i.metre)return .15;
+  return Math.min(...[name,...name.split(' ')].map(w=>distance(w,phrase)/Math.max(w.length,phrase.length)));
+ }
+ const ranked=db.items.map(i=>({i,s:score(i)})).sort((a,b)=>a.s-b.s);
+ requireOK(ranked.length&&ranked[0].s<=.5,'No close match. Try again with an item name.');
+ const options=ranked.map(r=>r.i),i=options[0];
+ lineDialog(i,q,{heard:s,options,add:!!cart.length,sets:!pcs&&i.pack>1&&(set||!retail)});
+}
+function speak(){
+ if(!db.items.length)return notify('Add an item in Stock & Godown first.');
+ modal('Speak Sale',`<label>Language<select id="lang"><option value="en-IN">English (India)</option><option value="hi-IN">हिन्दी (भारत)</option></select></label>
+ <div id="speechStatus" class="notice" role="status"></div>${btn('listen',icon('mic')+'Listen again','','sun full')}
+ ${field('phrase','Or use your keyboard mic or type','','text','maxlength="110" placeholder="2 kurti sets, 2.5 meter suit"')}`,'Check sale',()=>parseSale($('phrase').value.trim()));
+ $('lang').value=profile.language||'en-IN';
+ $('lang').onchange=()=>{const language=$('lang').value;remember({...profile,language});listen()};
+ listen();
+}
+function listen(){
+ if(stopSpeech)stopSpeech();
+ const status=$('speechStatus'), R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ const fallback='Offline speech is unavailable here. Use your keyboard’s offline mic or type the sale below.';
+ try{
+  if(!R||!online())throw Error();
+  const r=new R();
+  r.lang=$('lang').value;r.continuous=false;r.interimResults=false;
+  let active=true;$('formError').textContent='';
+  stopSpeech=()=>{active=false;stopSpeech=null;try{r.abort()}catch{}};
+  r.onresult=e=>{
+   if(!active)return;
+   const s=e.results[0][0].transcript.trim().slice(0,110);$('phrase').value=s;
+   status.textContent='Heard “'+s+'”';
+   try{parseSale(s)}catch(err){fail(err.message)}
+  };
+  r.onerror=e=>{if(active)status.textContent=e.error==='no-speech'?'Didn’t catch that. Try again.':e.error==='not-allowed'?'Microphone access blocked. Use the field below.':fallback};
+  r.onend=()=>{if(active&&status.textContent.startsWith('Listening'))status.textContent='Tap Listen again to retry.'};
+  status.textContent='Listening… '+(r.lang==='hi-IN'?'“दो साड़ी”':'“Sold 5 sarees”');
+  r.start();
+ }catch{status.textContent=fallback}
+}
+
+
+function checkDay(){
+ if(today!==day()){today=day();tally=null;render()}
+}
+setInterval(checkDay,15000);
+document.addEventListener('visibilitychange',()=>{
+ if(!document.hidden){checkDay();showUndo();if(!serverReady&&!connecting&&online()&&profile?.owner&&!document.body.classList.contains('setup'))reconnect()}
+});
+document.addEventListener('input',ev=>{
+ const el=ev.target;
+ if(el.id==='search'){query=el.value;if(!tab)quickList();else stockList()}
+ if(el.dataset.qty&&$('overlay').hidden)updatePrice(el.dataset.qty);
+ if(el.id==='counted'){tally=null;$('difference').hidden=true;$('difference').innerHTML=''}
+});
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button[data-act]');if(!b||b.disabled||writing||busySetup)return;
+ if(!$('overlay').hidden&&!$('overlay').contains(b))return;
+ const {act,id}=b.dataset,i=item(id),group=()=>balances().find(g=>g.id===id);
+ try{
+  checkDay();
+  switch(act){
+   case 'close':closeModal();break;
+   case 'account':if(!document.body.classList.contains('setup'))account();break;
+   case 'retry':closeModal();reconnect();break;
+   case 'signin':if(profile.frozen&&!confirm('Save a local backup first. Switch to the restored shop and leave local changes behind?'))break;closeModal();stopNetwork();setup();break;
+   case 'back':document.body.classList.remove('setup');go(0);reconnect();break;
+   case 'tab':go(Number(id));break;
+   case 'mode':mode=id;document.querySelectorAll('[data-act=mode]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.id===id));break;
+   case 'retail':
+    if(cart.length)return notify('Finish or clear the bill before changing pricing.');
+    retail=!retail;quick();break;
+   case 'clearSearch':query='';$('search').value='';quickList();break;
+   case 'sell':startSale(i);break;
+   case 'sellQty':case 'addBill':{
+    const n=$('qty-'+id)?readQty('qty-'+id,i.metre):100;
+    startSale(i,n,act==='addBill',act==='sellQty');break;
+   }
+   case 'cart':checkout();break;
+   case 'lineEdit':{const l=cart[id];lineDialog(item(l.item),l.sets?l.q/l.pack:l.q,{add:true,edit:Number(id)});break}
+   case 'lineDelete':cart.splice(Number(id),1);if(!cart.length)retail=false;quick();checkout();break;
+   case 'shareBill':shareBill(entry(id));break;
+   case 'plus':case 'minus':{
+    const el=$('qty-'+id),v=Number(el.value)||0;
+    const next=act==='plus'?v+1:v>1?v-1:v>0?v:1;
+    el.value=String(Math.round(next*100)/100);if(el.oninput)el.oninput();if(i)updatePrice(id);break;
+   }
+   case 'undo':if(undoStack.some(u=>u.id===id&&u.end>Date.now()))undoEntry(entry(id),true);else showUndo();break;
+   case 'speak':speak();break;
+   case 'listen':listen();break;
+   case 'filter':filter=Number(id);stock();break;
+   case 'pin':stockChange(i,0,0,{pin:!i.pin},i.pin?'Unpinned':'Pinned');break;
+   case 'new':edit();break;
+   case 'edit':edit(i);break;
+   case 'camera':$('take').click();break;
+   case 'gallery':$('pick').click();break;
+   case 'move':move(i);break;
+   case 'restock':restock(i);break;
+   case 'reorder':reorder();break;
+   case 'rulesCopy':{
+    const text=$('rulesText');text.focus();text.select();text.setSelectionRange(0,text.value.length);
+    try{if(document.execCommand('copy')){b.textContent='Rules copied';break}}catch{}
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text.value).then(()=>b.textContent='Rules copied').catch(()=>b.textContent='Use Copy on selected text');
+    else b.textContent='Use Copy on selected text';break;
+   }
+   case 'copy':copyText($(id));break;
+   case 'period':period=Number(id);report();break;
+   case 'tally':{
+    tally={day:today,actual:readNum('counted','cash counted',true),expected:cashToday()};
+    $('difference').hidden=false;$('difference').innerHTML=tallyResult();$('difference').scrollIntoView({block:'nearest'});break;
+   }
+   case 'rush':{
+    if(!tally||tally.day!==day()||tally.expected!==cashToday()||tally.actual<=tally.expected)return fail('Tally the drawer again.');
+    const r=eventOf('rush',{amount:tally.actual-tally.expected});
+    commit(r,()=>{tally={day:today,actual:cashToday(),expected:cashToday()};render();addUndo(r.id,'Logged '+money(r.amount)+' cash')});break;
+   }
+   case 'paidFull':{const g=group();receive(g,g.total,'Cash');break}
+   case 'pay':pay(group());break;
+   case 'remind':reminder(group());break;
+   case 'return':returnDialog(entry(id));break;
+   case 'revert':undoEntry(entry(id));break;
+   case 'dismiss':modal('Discard duplicate?','This change is already excluded. Discard it only after checking both phones.','Discard',()=>{const r=eventOf('void',{target:id});commit(r,()=>complete(r,'Duplicate dismissed.'))});break;
+   case 'backup':backup();break;
+   case 'restore':$('restoreFile').click();break;
+   case 'paste':reviewBackup($('paste').value.trim());break;
+   case 'samples':clearSamples();break;
+  }
+ }catch(err){fail(err.message||'Could not finish. Please try again.')}
+});
+boot();
+
+
+
+</script>
+</body>
+</html>
